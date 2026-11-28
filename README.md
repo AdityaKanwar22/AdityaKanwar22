@@ -80,23 +80,10 @@ const aditya = {
 ## 🚀 Featured Projects
 
 <div align="center">
-<a href="https://github.com/AdityaKanwar22/mentora"><img width="49%" src="https://github-readme-stats.vercel.app/api/pin/?username=AdityaKanwar22&repo=mentora&theme=tokyonight&hide_border=true&description_lines_count=2" /></a>
 <a href="https://github.com/AdityaKanwar22/ShopSphere"><img width="49%" src="https://github-readme-stats.vercel.app/api/pin/?username=AdityaKanwar22&repo=ShopSphere&theme=tokyonight&hide_border=true&description_lines_count=2" /></a>
 <a href="https://github.com/AdityaKanwar22/AlgoTracker"><img width="49%" src="https://github-readme-stats.vercel.app/api/pin/?username=AdityaKanwar22&repo=AlgoTracker&theme=tokyonight&hide_border=true&description_lines_count=2" /></a>
 <a href="https://github.com/AdityaKanwar22/bfhl-api"><img width="49%" src="https://github-readme-stats.vercel.app/api/pin/?username=AdityaKanwar22&repo=bfhl-api&theme=tokyonight&hide_border=true&description_lines_count=2" /></a>
 </div>
-
-<details open>
-<summary><b>📚 Mentora: Learning Management Platform</b></summary>
-<br/>
-
-A course platform where instructors create and manage courses and students browse, enrol and review them.
-- 🔐 JWT auth with access and refresh tokens, plus bcrypt hashing
-- 🧑‍🏫 Instructor dashboard for creating and editing courses, plus course reviews
-- 🧱 MVC REST API, with a React + Redux Toolkit client
-
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white) ![Express](https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white) ![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white) ![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB) ![Redux](https://img.shields.io/badge/Redux_Toolkit-764ABC?style=flat-square&logo=redux&logoColor=white) ![Tailwind](https://img.shields.io/badge/Tailwind-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
-</details>
 
 <details open>
 <summary><b>🛒 ShopSphere: MERN E-commerce Platform</b></summary>
