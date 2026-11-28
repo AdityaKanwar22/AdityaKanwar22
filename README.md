@@ -12,7 +12,7 @@
 ## 🙋‍♂️ About Me
 
 - 🎓 Final-year **Computer Science & Engineering** student at Chitkara University
-- 📈 Currently a **Growth Marketing Intern at Pazcare**, running email campaigns, newsletters and KPI reporting
+- 📈 Currently a **Growth Marketing Intern at Pazcare**
 - 🛠️ Built projects across **Java, MERN and Spring Boot**
 - 🧩 Solved DSA problems in **C and Java**: DP, graphs, greedy, bit manipulation
 - 🎯 Club role: Organizing Executive, DGIT Club
