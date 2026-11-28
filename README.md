@@ -2,7 +2,7 @@
 
 <div align="center">
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=7AA2F7&center=true&vCenter=true&width=600&lines=Full-Stack+Developer+%7C+MERN+%26+Spring+Boot;Growth+Marketing+Intern+%40+Pazcare;Building+where+engineering+meets+growth;Always+learning%2C+always+shipping+%F0%9F%9A%80" alt="Typing SVG" />
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=7AA2F7&center=true&vCenter=true&width=600&lines=Full-Stack+Developer+%7C+MERN+%26+Spring+Boot;Growth+Marketing+Intern+%40+Pazcare;Automating+MarTech+with+Claude+%2B+MCP;Building+where+engineering+meets+growth;Always+learning%2C+always+shipping+%F0%9F%9A%80" alt="Typing SVG" />
 
 <a href="https://www.linkedin.com/in/aditya-kanwar22"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
 <a href="mailto:adityakanwar22@gmail.com"><img src="https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
@@ -19,6 +19,7 @@
 
 - 🎓 Final-year **B.E. Computer Science** at **Chitkara University** (2023 – 2027)
 - 📈 **Growth Marketing Intern @ Pazcare**: email campaigns, CRM, SQL reporting and analytics
+- 🤖 Automates marketing-tech workflows at Pazcare using **Claude + MCP** (Model Context Protocol)
 - 🛠️ Builds with the **MERN stack**, **Java** and **Spring Boot**: auth, payments, admin dashboards, REST APIs
 - 🎯 Interested in **full-stack development**, **marketing tech** and **data-driven growth**
 - 🌱 Currently learning **Google Ads & performance marketing**
@@ -32,6 +33,7 @@ const aditya = {
   role: ["Full-Stack Dev", "Growth Marketer"],
   stack: ["MERN", "Java", "Spring Boot"],
   currently: "Intern @ Pazcare",
+  automating: "MarTech with Claude + MCP",
   learning: ["Google Ads", "AI Workflows"],
   openTo: "Opportunities 🚀"
 };
@@ -70,6 +72,8 @@ const aditya = {
 ![Google Analytics](https://img.shields.io/badge/Google_Analytics-E37400?style=flat-square&logo=googleanalytics&logoColor=white)
 ![Excel](https://img.shields.io/badge/Excel-217346?style=flat-square&logo=microsoftexcel&logoColor=white)
 ![Canva](https://img.shields.io/badge/Canva-00C4CC?style=flat-square&logo=canva&logoColor=white)
+![Claude](https://img.shields.io/badge/Claude-D97757?style=flat-square&logo=claude&logoColor=white)
+![MCP](https://img.shields.io/badge/MCP-000000?style=flat-square&logo=modelcontextprotocol&logoColor=white)
 
 </div>
 
