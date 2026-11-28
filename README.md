@@ -5,7 +5,7 @@
 <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=7AA2F7&center=true&vCenter=true&width=600&lines=Full-Stack+Developer+%7C+MERN+%26+Spring+Boot;Growth+Marketing+Intern+%40+Pazcare;Automating+MarTech+with+Claude+%2B+MCP;Building+where+engineering+meets+growth;Always+learning%2C+always+shipping+%F0%9F%9A%80" alt="Typing SVG" />
 
 <a href="https://www.linkedin.com/in/aditya-kanwar22"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
-<a href="mailto:adityakanwar22@gmail.com"><img src="https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
+<a href="https://mail.google.com/mail/?view=cm&to=adityakanwar22@gmail.com"><img src="https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
 <a href="https://github.com/AdityaKanwar22"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
 <img src="https://komarev.com/ghpvc/?username=AdityaKanwar22&style=for-the-badge&color=7AA2F7&label=PROFILE+VIEWS" alt="Profile views" />
 
