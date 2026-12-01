@@ -15,7 +15,7 @@
 
 ## `cat about.md`
 
-<img src="assets/intro.svg" width="100%" alt="Chat-style introduction. Aditya is a final-year B.E. CSE student at Chitkara University working where marketing meets engineering. At Pazcare he runs email campaigns, CRM and SQL reporting, automating the repetitive parts with Claude and MCP. On the engineering side he built Ventrio, ShopSphere and AlgoTracker. He likes to measure first, automate what repeats and ship small. Next: Google Ads and performance marketing; open to MarTech and full-stack opportunities." />
+<img src="assets/intro.svg" width="100%" alt="Animated chat interview. Aditya is a final-year B.E. Computer Science student at Chitkara University working at the intersection of marketing and engineering. He is a Growth Marketing Intern at Pazcare, building marketing automation with Claude and the Model Context Protocol (MCP). He built Ventrio, ShopSphere and AlgoTracker, works from the data and ships in small increments, and is now building expertise in Google Ads and performance marketing." />
 
 ## `ls ~/stack`
 
@@ -40,7 +40,7 @@
 ## `cat experience.log`
 
 **Growth Marketing Intern · Pazcare** <sub>current</sub><br />
-Email campaigns, CRM and SQL reporting and analytics, with marketing-tech workflows automated through Claude + MCP (Model Context Protocol).
+Building marketing automation with Claude and the Model Context Protocol (MCP).
 
 | Leadership | Organisation | When |
 |---|---|---|
