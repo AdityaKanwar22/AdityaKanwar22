@@ -1,0 +1,276 @@
+import argparse
+from pathlib import Path
+
+import cv2
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+
+from common import ASSETS, AMBER, BG, BORDER, DIM, Doc, FONTS, GREEN, MUTED, TEXT, esc
+
+RAMP = " .,:;i1tfLCG08@"
+SHADES = ["#0E3B25", "#145A36", "#1C7D4A", "#25A35F", "#31C774", "#3DF58C", "#A6FFD0"]
+CROP = (330, 80, 960, 860)
+AVATAR_CROP = (205, 95, 1075, 965)
+
+
+def cutout(source, cache):
+    if cache.exists():
+        return Image.open(cache).convert("RGBA")
+    from rembg import new_session, remove
+
+    image = Image.open(source).convert("RGB")
+    result = remove(image, session=new_session("u2net_human_seg"))
+    result.save(cache)
+    return result
+
+
+def tone_map(rgba):
+    a = np.asarray(rgba).astype(np.float32)
+    alpha = a[..., 3] / 255
+    gray = (0.299 * a[..., 0] + 0.587 * a[..., 1] + 0.114 * a[..., 2]) / 255
+    mask = alpha > 0.5
+    mu = cv2.GaussianBlur(gray, (0, 0), 18)
+    sd = np.sqrt(cv2.GaussianBlur((gray - mu) ** 2, (0, 0), 18)) + 0.04
+    mixed = 0.55 * gray + 0.45 * (0.5 + 0.22 * (gray - mu) / sd)
+    lo, hi = np.percentile(mixed[mask], [3, 99])
+    return np.clip((mixed - lo) / (hi - lo), 0, 1), alpha
+
+
+def ascii_grid(rgba, cols, gamma=1.12):
+    tone, alpha = tone_map(rgba)
+    h, w = tone.shape
+    rows = int(cols * h / w * 0.6 / 1.1)
+    values = cv2.resize(tone, (cols, rows), interpolation=cv2.INTER_AREA) ** gamma
+    coverage = cv2.resize(alpha, (cols, rows), interpolation=cv2.INTER_AREA)
+    grid = []
+    for r in range(rows):
+        row = []
+        for c in range(cols):
+            if coverage[r, c] < 0.4:
+                row.append((" ", -1))
+                continue
+            t = float(values[r, c])
+            char = RAMP[min(len(RAMP) - 1, int(t * (len(RAMP) - 1)))]
+            shade = min(len(SHADES) - 1, int((t ** 0.7) * len(SHADES)))
+            row.append((char, shade if char != " " else -1))
+        grid.append(row)
+    return grid
+
+
+def grid_text(grid):
+    return "\n".join("".join(ch for ch, _ in row).rstrip() for row in grid)
+
+
+def row_runs(row):
+    runs, current, buf = [], None, ""
+    for ch, shade in row:
+        key = shade if ch != " " else -1
+        if key != current and buf:
+            runs.append((buf, current))
+            buf = ""
+        current = key
+        buf += ch
+    if buf:
+        runs.append((buf, current))
+    while runs and runs[-1][1] == -1:
+        runs.pop()
+    return runs
+
+
+INFO = [
+    ("role", "MarTech & Full-Stack Developer"),
+    ("now", "Growth Marketing Intern @ Pazcare"),
+    ("automating", "MarTech with Claude + MCP"),
+    ("study", "B.E. CSE · Chitkara University"),
+    ("batch", "2023 – 2027"),
+    ("stack", "Java · MERN · Spring Boot · FastAPI"),
+    ("learning", "Google Ads · Performance marketing"),
+    ("interests", "Full-stack · DSA · System design"),
+]
+
+
+def build_whoami(grid):
+    cols = len(grid[0])
+    font = 456 / cols / 0.6
+    cw = font * 0.6
+    lh = font * 1.1
+    cols = len(grid[0])
+    pad_top = 92
+    portrait_w = cols * cw
+    width = 940
+    height = int(pad_top + len(grid) * lh + 36)
+    doc = Doc(width, height, "Terminal window running whoami: an ASCII portrait of Aditya Kanwar beside a profile summary")
+    doc.window(10, 10, width - 20, height - 20, "aditya@github: ~ — whoami")
+    doc.spans(36, 70, [("aditya@github", GREEN, 700), (":", MUTED), ("~", AMBER), ("$ ", MUTED), ("whoami", TEXT)], size=15, cls="cmd")
+    doc.css.append(
+        ".cmd{clip-path:inset(0 100% 0 0);animation:type 1s steps(30) .2s forwards}"
+        "@keyframes type{to{clip-path:inset(0 0 0 0)}}"
+        ".r{opacity:0;animation:fade .35s ease-out forwards}"
+        "@keyframes fade{to{opacity:1}}"
+        ".scan{animation:scan 7s linear 3s infinite;opacity:0}"
+        "@keyframes scan{0%{transform:translateY(0);opacity:0}5%{opacity:1}85%{opacity:1}100%{transform:translateY(" + str(int(len(grid) * lh)) + "px);opacity:0}}"
+        ".i{opacity:0;animation:fade .4s ease-out forwards}"
+        ".cur{animation:blink 1s steps(1) infinite}"
+        "@keyframes blink{50%{opacity:0}}"
+        + "".join(f".s{i}{{fill:{c}}}" for i, c in enumerate(SHADES))
+    )
+    x0 = 36
+    for r, row in enumerate(grid):
+        runs = row_runs(row)
+        if not runs:
+            continue
+        inner = []
+        for text, shade in runs:
+            doc.note("mono", 400, text)
+            cls = f' class="s{shade}"' if shade >= 0 else ""
+            inner.append(f"<tspan{cls}>{esc(text)}</tspan>")
+        delay = 0.9 + r * 0.028
+        doc.raw(
+            f'<text class="r" style="animation-delay:{delay:.3f}s" x="{x0}" y="{pad_top + r * lh:.1f}" '
+            f'font-family="JBM, monospace" font-size="{font}" xml:space="preserve">{"".join(inner)}</text>'
+        )
+    doc.defs.append(
+        '<linearGradient id="scan" x1="0" y1="0" x2="0" y2="1">'
+        f'<stop offset="0" stop-color="{GREEN}" stop-opacity="0"/>'
+        f'<stop offset=".85" stop-color="{GREEN}" stop-opacity=".16"/>'
+        f'<stop offset="1" stop-color="#C8FFE2" stop-opacity=".55"/></linearGradient>'
+    )
+    doc.raw(f'<rect class="scan" x="{x0 - 6}" y="{pad_top - 40}" width="{portrait_w + 12}" height="34" fill="url(#scan)"/>')
+
+    px = x0 + portrait_w + 34
+    base = 2.9
+    y = pad_top + 40
+    doc.spans(px, y, [("aditya", GREEN, 700), ("@", MUTED), ("kanwar", GREEN, 700)], size=20, cls="i", extra=f'style="animation-delay:{base}s"')
+    doc.raw(f'<path class="i" style="animation-delay:{base + 0.1}s" d="M{px} {y + 14}h{width - px - 46}" stroke="{BORDER}" stroke-dasharray="4 4"/>')
+    y += 50
+    for i, (key, value) in enumerate(INFO):
+        doc.spans(px, y, [(f"{key:<11}", AMBER), (value, TEXT)], size=14, cls="i", extra=f'style="animation-delay:{base + 0.25 + i * 0.16:.2f}s"')
+        y += 31
+    y += 12
+    sw_delay = base + 0.3 + len(INFO) * 0.16
+    swatches = [BG, "#1C7D4A", GREEN, "#A6FFD0", AMBER, "#FF8A65", MUTED, TEXT]
+    for i, c in enumerate(swatches):
+        doc.raw(f'<rect class="i" style="animation-delay:{sw_delay:.2f}s" x="{px + i * 30}" y="{y - 14}" width="26" height="16" rx="3" fill="{c}" stroke="{BORDER}"/>')
+    y += 46
+    doc.raw(f'<circle class="i" style="animation-delay:{sw_delay + 0.2:.2f}s" cx="{px + 6}" cy="{y - 5}" r="5" fill="{GREEN}"/>')
+    doc.spans(px + 20, y, [("open to opportunities", TEXT)], size=14.5, cls="i", extra=f'style="animation-delay:{sw_delay + 0.2:.2f}s"')
+    y += 34
+    doc.spans(px, y, [("aditya@github", GREEN, 700), (":", MUTED), ("~", AMBER), ("$ ", MUTED)], size=14.5, cls="i", extra=f'style="animation-delay:{sw_delay + 0.4:.2f}s"')
+    doc.raw(f'<g class="i" style="animation-delay:{sw_delay + 0.4:.2f}s"><rect class="cur" x="{px + 148}" y="{y - 13}" width="9" height="17" fill="{GREEN}"/></g>')
+    return doc
+
+
+def avatar_base(rgba_full, size):
+    crop = rgba_full.crop(AVATAR_CROP).resize((size, size), Image.LANCZOS)
+    yy, xx = np.mgrid[0:size, 0:size].astype(np.float32) / size
+    glow = np.exp(-(((xx - 0.5) ** 2) / 0.09 + ((yy - 0.38) ** 2) / 0.07))
+    bg = np.zeros((size, size, 3), np.float32)
+    bg[...] = np.array([10, 14, 19], np.float32)
+    bg += glow[..., None] * np.array([18, 60, 38], np.float32)
+    grid = ((np.mod(np.arange(size), size // 16) == 0).astype(np.float32))
+    lines = np.maximum(grid[None, :], grid[:, None]) * 0.06
+    bg += lines[..., None] * np.array([61, 245, 140], np.float32)
+    person = np.asarray(crop).astype(np.float32)
+    alpha = person[..., 3:4] / 255
+    rgb = person[..., :3]
+    lum = rgb.mean(axis=2, keepdims=True)
+    graded = rgb * 0.92 + np.array([0, 6, 4], np.float32) + (lum < 70) * np.array([-4, 2, 4], np.float32)
+    edge = np.clip(alpha[..., 0] - cv2.erode(alpha[..., 0], np.ones((5, 5), np.uint8)), 0, 1)
+    edge = cv2.GaussianBlur(edge, (0, 0), size / 260)[..., None]
+    out = bg * (1 - alpha) + graded * alpha
+    out += edge * np.array([40, 170, 100], np.float32) * 0.6
+    return np.clip(out, 0, 255).astype(np.uint8)
+
+
+def mono_ttf():
+    from fontTools.ttLib import TTFont
+
+    path = Path(__file__).resolve().parent / ".cache" / "mono.ttf"
+    if not path.exists():
+        font = TTFont(FONTS / "jetbrains-mono-latin-400-normal.woff2")
+        font.flavor = None
+        font.save(path)
+    return path
+
+
+def ascii_layer(rgba_full, size):
+    crop = rgba_full.crop(AVATAR_CROP)
+    cols = 84
+    grid = ascii_grid(crop, cols, gamma=1.15)
+    img = Image.new("RGB", (size, size), (10, 14, 19))
+    draw = ImageDraw.Draw(img)
+    cw = size / cols
+    lh = size / len(grid)
+    fsize = int(lh * 1.05)
+    font = ImageFont.truetype(str(mono_ttf()), fsize)
+    rgb_shades = [tuple(int(c[i:i + 2], 16) for i in (1, 3, 5)) for c in SHADES]
+    for r, row in enumerate(grid):
+        for c, (ch, shade) in enumerate(row):
+            if ch != " ":
+                draw.text((c * cw, r * lh), ch, fill=rgb_shades[shade], font=font)
+    return np.asarray(img)
+
+
+def build_avatar(rgba_full, out_dir):
+    out_dir.mkdir(parents=True, exist_ok=True)
+    big = avatar_base(rgba_full, 800)
+    Image.fromarray(big).save(out_dir / "avatar.png", optimize=True)
+    size = 320
+    photo = avatar_base(rgba_full, size).astype(np.float32)
+    code = ascii_layer(rgba_full, size).astype(np.float32)
+    frames, durations = [], []
+    band = 26
+    steps = 26
+
+    def frame_at(pos, down):
+        yy = np.arange(size)[:, None]
+        if down:
+            mix = (yy < pos).astype(np.float32)
+        else:
+            mix = (yy > pos).astype(np.float32)
+            mix = 1 - mix
+        img = photo * (1 - mix[..., None]) + code * mix[..., None]
+        glow = np.exp(-((yy - pos) ** 2) / (2 * (band / 3) ** 2)).astype(np.float32)
+        img = img + glow[..., None] * np.array([61, 245, 140], np.float32) * 0.55
+        return Image.fromarray(np.clip(img, 0, 255).astype(np.uint8))
+
+    for _ in range(1):
+        frames.append(Image.fromarray(photo.astype(np.uint8)))
+        durations.append(1800)
+    for i in range(steps + 1):
+        frames.append(frame_at(i * size / steps, True))
+        durations.append(55)
+    frames.append(Image.fromarray(code.astype(np.uint8)))
+    durations.append(1600)
+    for i in range(steps + 1):
+        frames.append(frame_at(size - i * size / steps, False))
+        durations.append(55)
+    mask = Image.new("L", (size, size), 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, size - 1, size - 1), radius=size // 7, fill=255)
+    rounded = []
+    for f in frames:
+        f = f.convert("RGBA")
+        f.putalpha(mask)
+        rounded.append(f)
+    rounded[0].save(out_dir / "avatar-animated.webp", save_all=True, append_images=rounded[1:], duration=durations, loop=0, quality=80, method=6)
+    pal = [f.convert("P", palette=Image.ADAPTIVE, colors=128) for f in frames]
+    pal[0].save(out_dir / "avatar-animated.gif", save_all=True, append_images=pal[1:], duration=durations, loop=0, optimize=True, disposal=1)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--photo", default=str(ASSETS / "portrait" / "source.jpg"))
+    parser.add_argument("--cols", type=int, default=124)
+    args = parser.parse_args()
+    cache = Path(__file__).resolve().parent / ".cache" / "cutout.png"
+    cache.parent.mkdir(exist_ok=True)
+    rgba = cutout(Path(args.photo), cache)
+    grid = ascii_grid(rgba.crop(CROP), args.cols)
+    (ASSETS / "portrait").mkdir(parents=True, exist_ok=True)
+    (ASSETS / "portrait" / "ascii.txt").write_text(grid_text(grid) + "\n", encoding="utf-8")
+    build_whoami(grid).save("portrait/whoami.svg")
+    build_avatar(rgba, ASSETS / "avatar")
+
+
+if __name__ == "__main__":
+    main()
