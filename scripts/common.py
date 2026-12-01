@@ -40,17 +40,19 @@ def esc(text):
 
 
 def subset_font(path, text):
-    font = TTFont(path)
+    font = TTFont(path, recalcTimestamp=False)
     options = Options()
     options.flavor = "woff2"
     options.layout_features = ["*"]
     options.name_IDs = []
     options.notdef_outline = True
+    options.recalc_timestamp = False
     subsetter = Subsetter(options=options)
     subsetter.populate(text=text + " ")
     subsetter.subset(font)
     buf = io.BytesIO()
     font.flavor = "woff2"
+    font["head"].modified = font["head"].created
     font.save(buf)
     return base64.b64encode(buf.getvalue()).decode()
 

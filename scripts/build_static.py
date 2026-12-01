@@ -124,70 +124,98 @@ def hero():
     return doc
 
 
-def bubble(doc, x, y, lines, side, delay, size=15):
-    lh = size * 1.45
-    widths = [text_width(l, size) for l in lines]
-    bw = max(widths) + 32
-    bh = len(lines) * lh + 20
-    bx = x if side == "l" else W - 36 - bw
-    fill, stroke = ("#16202A", BORDER) if side == "l" else ("#0F2A1C", GREEN_DIM)
-    parts = [f'<rect x="{bx}" y="{y}" width="{bw:.1f}" height="{bh:.1f}" rx="14" fill="{fill}" stroke="{stroke}"/>']
-    g = [f'<g style="animation:up .45s ease-out {delay:.2f}s both">', *parts]
-    doc.raw("".join(g))
-    for i, line in enumerate(lines):
-        doc.text(bx + 16, y + 10 + size + i * lh, line, size=size, kind="sans", fill=TEXT)
-    doc.raw("</g>")
-    return bh
+CHAT = [
+    ("Hi Aditya, could you give us a quick introduction?",
+     "I'm a final-year B.E. Computer Science student at Chitkara University, working at the intersection of marketing and engineering."),
+    ("What's your current role?",
+     "I'm a Growth Marketing Intern at Pazcare, building marketing automation with Claude and the Model Context Protocol (MCP)."),
+    ("What have you built on the engineering side?",
+     "Most recently Ventrio, a startup due-diligence platform on Next.js and FastAPI. Earlier work includes ShopSphere, a MERN e-commerce platform, and AlgoTracker, a Java benchmarking tool."),
+    ("How would you describe your approach to work?",
+     "I start from the data, automate repetitive work, and deliver in small increments so feedback arrives early."),
+    ("What are you focusing on next?",
+     "Building expertise in Google Ads and performance marketing. I'm open to MarTech and full-stack opportunities."),
+]
 
 
-def typing(doc, x, y, start, end):
-    dur = end - start
-    doc.raw(
-        f'<g style="opacity:0;animation:tp {dur:.2f}s linear {start:.2f}s both">'
-        f'<rect x="{W - 36 - 64}" y="{y}" width="64" height="34" rx="14" fill="#0F2A1C" stroke="{GREEN_DIM}"/>'
-        + "".join(
-            f'<circle cx="{W - 36 - 46 + i * 14}" cy="{y + 17}" r="3.5" fill="{GREEN}" style="animation:pulse .9s ease-in-out {i * 0.15:.2f}s infinite"/>'
-            for i in range(3)
-        )
-        + "</g>"
-    )
+def keyframes(doc, name, start, end, cycle, move=True):
+    a = start / cycle * 100
+    b = min(a + 2.5, 99)
+    c = end / cycle * 100
+    d = min(c + 2, 100)
+    hide = "opacity:0;transform:translateY(10px)" if move else "opacity:0"
+    show = "opacity:1;transform:none" if move else "opacity:1"
+    doc.css.append(f"@keyframes {name}{{0%,{a:.2f}%{{{hide}}}{b:.2f}%,{c:.2f}%{{{show}}}{d:.2f}%,100%{{opacity:0}}}}")
+    return f'style="opacity:0;animation:{name} {cycle}s linear infinite"'
 
 
 def intro():
-    chat = [
-        ("hey! quick intro?",
-         "I'm Aditya, a final-year B.E. CSE student at Chitkara University. I work where marketing meets engineering."),
-        ("what are you working on right now?",
-         "Growth marketing at Pazcare: email campaigns, CRM and SQL reporting, with the repetitive parts automated through Claude + MCP."),
-        ("and on the engineering side?",
-         "Ventrio, a startup-diligence platform on Next.js and FastAPI. Before that, ShopSphere (MERN e-commerce) and AlgoTracker (Java benchmarking)."),
-        ("how do you like to work?",
-         "Measure first, automate whatever repeats, and ship small so feedback comes early."),
-        ("what's next?",
-         "Learning Google Ads and performance marketing. Open to MarTech and full-stack opportunities."),
-    ]
     size = 15
     lh = size * 1.45
-    y = 70
-    t = 0.4
-    layout = []
-    for q, a in chat:
-        ql = wrap(q, 420, size)
-        al = wrap(a, 520, size)
-        layout.append((ql, al))
-    height = 70
+    head_h = 64
+    q_max, a_max = 440, 520
+    layout = [(wrap(q, q_max, size), wrap(a, a_max, size)) for q, a in CHAT]
+    body = sum(len(ql) * lh + 20 + 12 + len(al) * lh + 20 + 20 for ql, al in layout)
+    height = int(48 + head_h + 26 + body + 74)
+    doc = Doc(W, height, "Animated chat interview: a hiring manager asks Aditya about his background, his role as Growth Marketing Intern at Pazcare building automation with Claude and MCP, his projects Ventrio, ShopSphere and AlgoTracker, his approach to work, and his next focus.")
+    doc.css.append(BASE_CSS)
+    doc.window(10, 10, W - 20, height - 20, "messages — aditya")
+    av = ASSETS / "avatar" / "avatar.png"
+    from PIL import Image
+    import io
+    img = Image.open(av).convert("RGB").resize((96, 96), Image.LANCZOS)
+    buf = io.BytesIO()
+    img.save(buf, "JPEG", quality=85)
+    data = base64.b64encode(buf.getvalue()).decode()
+    hy = 48
+    doc.raw(f'<rect x="11" y="{hy}" width="{W - 22}" height="{head_h}" fill="{PANEL_2}"/><path d="M11 {hy + head_h}H{W - 11}" stroke="{BORDER}"/>')
+    doc.raw(f'<clipPath id="avc"><circle cx="58" cy="{hy + head_h / 2}" r="21"/></clipPath>')
+    doc.raw(f'<image clip-path="url(#avc)" x="37" y="{hy + head_h / 2 - 21}" width="42" height="42" href="data:image/jpeg;base64,{data}"/>')
+    doc.raw(f'<circle cx="58" cy="{hy + head_h / 2}" r="21" fill="none" stroke="{GREEN_DIM}"/>')
+    doc.raw(f'<circle cx="74" cy="{hy + head_h / 2 + 15}" r="5" fill="{GREEN}" stroke="{PANEL_2}" stroke-width="2"/>')
+    doc.text(92, hy + 28, "Aditya Kanwar", size=15, kind="sans", weight=600, fill="#FFFFFF")
+    doc.spans(92, hy + 47, [("online", GREEN), (" · replies between builds", MUTED)], size=11.5)
+    cycle = 20.0
+    t = 0.8
+    y = hy + head_h + 26
+    last_end = None
+    events = []
     for ql, al in layout:
-        height += len(ql) * lh + 20 + 12 + len(al) * lh + 20 + 22
-    height += 30
-    doc = new(int(height), "Chat-style introduction: questions and Aditya's answers about his studies, work at Pazcare, projects and what's next.", "messages — aditya")
-    doc.css.append("@keyframes tp{0%{opacity:0}10%{opacity:1}90%{opacity:1}100%{opacity:0}}")
-    for ql, al in layout:
-        qh = bubble(doc, 36, y, ql, "l", t, size)
-        y += qh + 12
-        typing(doc, 0, y, t + 0.5, t + 1.3)
-        ah = bubble(doc, 36, y, al, "r", t + 1.3, size)
-        y += ah + 22
-        t += 2.1
+        events.append(("q", ql, t, y))
+        y += len(ql) * lh + 20 + 12
+        events.append(("dots", None, t + 0.6, y))
+        events.append(("a", al, t + 1.7, y))
+        y += len(al) * lh + 20 + 20
+        t += 2.7
+    hold_end = cycle - 1.2
+    for i, (kind, lines, start, by) in enumerate(events):
+        if kind == "dots":
+            st = keyframes(doc, f"k{i}", start, start + 1.0, cycle, move=False)
+            doc.raw(f'<g {st}><rect x="{W - 36 - 66}" y="{by}" width="66" height="36" rx="18" fill="#2A2010" stroke="#5C4317"/>')
+            for j in range(3):
+                doc.raw(f'<circle cx="{W - 36 - 47 + j * 14}" cy="{by + 18}" r="3.6" fill="{AMBER}" style="animation:pulse .9s ease-in-out {j * 0.15:.2f}s infinite"/>')
+            doc.raw("</g>")
+            continue
+        st = keyframes(doc, f"k{i}", start, hold_end, cycle)
+        widths = [text_width(l, size) for l in lines]
+        bw = max(widths) + 34
+        bh = len(lines) * lh + 20
+        if kind == "q":
+            bx, fill, stroke, color = 36, "#16202A", BORDER, TEXT
+        else:
+            bx, fill, stroke, color = W - 36 - bw, "url(#amb)", "none", "#1B1305"
+        doc.raw(f'<g {st}><rect x="{bx}" y="{by}" width="{bw:.1f}" height="{bh:.1f}" rx="16" fill="{fill}" stroke="{stroke}"/>')
+        for k, line in enumerate(lines):
+            doc.text(bx + 17, by + 10 + size + k * lh, line, size=size, kind="sans", weight=600 if kind == "a" else 400, fill=color)
+        doc.raw("</g>")
+    doc.defs.append(f'<linearGradient id="amb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC266"/><stop offset="1" stop-color="{AMBER}"/></linearGradient>')
+    iy = height - 66
+    doc.raw(f'<path d="M11 {iy - 12}H{W - 11}" stroke="{BORDER}"/>')
+    doc.raw(f'<rect x="36" y="{iy}" width="{W - 120}" height="38" rx="19" fill="{PANEL_2}" stroke="{BORDER}"/>')
+    doc.text(58, iy + 24, "Message Aditya…", size=13.5, kind="sans", fill=DIM)
+    doc.raw(f'<rect x="57" y="{iy + 11}" width="1.6" height="17" fill="{AMBER}" style="animation:blink 1s steps(1) infinite"/>')
+    doc.raw(f'<circle cx="{W - 55}" cy="{iy + 19}" r="19" fill="{AMBER}"/>')
+    doc.raw(f'<path d="M{W - 62} {iy + 19}h13m-5-6 6 6-6 6" fill="none" stroke="#1B1305" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>')
     return doc
 
 

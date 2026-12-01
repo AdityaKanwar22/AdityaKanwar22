@@ -160,6 +160,27 @@ def build_whoami(grid):
     return doc
 
 
+def cartoon(rgb):
+    smooth = rgb.copy()
+    for _ in range(5):
+        smooth = cv2.bilateralFilter(smooth, 9, 40, 9)
+    hsv = cv2.cvtColor(smooth, cv2.COLOR_RGB2HSV).astype(np.float32)
+    hsv[..., 1] = np.clip(hsv[..., 1] * 1.15, 0, 255)
+    warm = cv2.cvtColor(hsv.astype(np.uint8), cv2.COLOR_HSV2RGB).astype(np.float32)
+    warm[..., 0] += 8
+    warm[..., 2] -= 5
+    warm = np.clip(warm, 0, 255)
+    z = warm.reshape(-1, 3).astype(np.float32)
+    cv2.setRNGSeed(7)
+    _, labels, centers = cv2.kmeans(z, 14, None, (cv2.TERM_CRITERIA_EPS + cv2.TERM_CRITERIA_MAX_ITER, 20, 1.0), 4, cv2.KMEANS_PP_CENTERS)
+    cel = centers[labels.flatten()].reshape(warm.shape)
+    gray = cv2.medianBlur(cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY), 7)
+    edges = cv2.adaptiveThreshold(gray, 255, cv2.ADAPTIVE_THRESH_MEAN_C, cv2.THRESH_BINARY, 9, 4)
+    edges = cv2.morphologyEx(edges, cv2.MORPH_OPEN, np.ones((2, 2), np.uint8))
+    edges = cv2.GaussianBlur(edges, (3, 3), 0).astype(np.float32)[..., None] / 255
+    return cel * (0.25 + 0.75 * edges)
+
+
 def avatar_base(rgba_full, size):
     crop = rgba_full.crop(AVATAR_CROP).resize((size, size), Image.LANCZOS)
     yy, xx = np.mgrid[0:size, 0:size].astype(np.float32) / size
@@ -172,9 +193,8 @@ def avatar_base(rgba_full, size):
     bg += lines[..., None] * np.array([61, 245, 140], np.float32)
     person = np.asarray(crop).astype(np.float32)
     alpha = person[..., 3:4] / 255
-    rgb = person[..., :3]
-    lum = rgb.mean(axis=2, keepdims=True)
-    graded = rgb * 0.92 + np.array([0, 6, 4], np.float32) + (lum < 70) * np.array([-4, 2, 4], np.float32)
+    big = rgba_full.crop(AVATAR_CROP).resize((800, 800), Image.LANCZOS)
+    graded = cv2.resize(cartoon(np.asarray(big)[..., :3]), (size, size), interpolation=cv2.INTER_AREA)
     edge = np.clip(alpha[..., 0] - cv2.erode(alpha[..., 0], np.ones((5, 5), np.uint8)), 0, 1)
     edge = cv2.GaussianBlur(edge, (0, 0), size / 260)[..., None]
     out = bg * (1 - alpha) + graded * alpha
