@@ -192,7 +192,8 @@ def grid_svg(s):
     prompt(doc, 76, "./contributions.sh --drop")
     gx = (W - gw) / 2 + 10
     gy = 104
-    peak = max((c for _, c in days), default=0) or 1
+    nonzero = sorted(c for _, c in days if c)
+    cuts = [nonzero[int(len(nonzero) * f)] for f in (0.25, 0.5, 0.75)] if nonzero else []
     month_seen = set()
     for i, (iso, c) in enumerate(days):
         k = i + offset
@@ -201,7 +202,7 @@ def grid_svg(s):
         if d.day <= 7 and dow == 0 and (d.year, d.month) not in month_seen:
             month_seen.add((d.year, d.month))
             doc.text(gx + wk * (cell + gap), gy - 8, d.strftime("%b"), size=10, fill=DIM)
-        lvl = 0 if c == 0 else min(4, 1 + int(3 * c / peak + 0.0001))
+        lvl = 0 if c == 0 else 1 + sum(c > q for q in cuts)
         delay = 0.5 + wk * 0.045 + (6 - dow) * 0.015
         doc.raw(f'<rect x="{gx + wk * (cell + gap)}" y="{gy + dow * (cell + gap)}" width="{cell}" height="{cell}" rx="3" fill="{LEVELS[lvl]}" style="animation:drop .5s cubic-bezier(.3,1.4,.5,1) {delay:.2f}s both"/>')
     ly = gy + 7 * (cell + gap) + 18
