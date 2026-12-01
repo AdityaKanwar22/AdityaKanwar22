@@ -1,0 +1,83 @@
+
+
+
+                                           ,,,. .,;1iiiiiii;;:,,,.
+                                      ,::,,,;tt1ttiii11i;:,,:;iii1;:,::,
+                                   ;;:,:;iiti,:::::,....  .,:::,:i;;iLftL1t1;
+                                ;i;::.,,,,,,..        ...,,,:,:;;;1ff1;;;;ii1iifLi;:
+                             :i1;,. ....     .....,,::;;;:;;;::,.,,...,,,,,,:::;1i;;tt1ii
+                            11;.  .,.. .,..,,,:::::;i;;;i;,. .,,,:,,,:;1111111ii;:::;i1t1iii;
+                          tf:,. .,.  .,..:::i:,;;;iii;:.  ,,,,::;;ii;;i;;:,,......::;i11ti1;;i1
+                         t1::..,.   .. .,,i:,:;:;;;:.. .,:,,;::;;;:,,.      ..,........,::;1iitL1
+                        t1i,....   .. ..::.,:,,,,.   .,...,,,:,...  ..,::::;;;;:;:;;i;iii1ttt1i;;1t
+                        t1,,..    .....,. ......   ... .. .. .,. .,,,,,,,;;;;;;ii1i11ffftt1tLCLffttff
+                       iL1,,.    .,..,,.......   .,. .. .  ..  .....,:::::;;::,:,,,:::::;;;i;:;ii11tfG1
+                       tLL:.     ,..,,..,..... .,.  ,..... ......... ...........,,,::;:itii;:::.  .,;tft
+                      iLt:.      . .,,.. ...  ,.  ....   .,...,..........         ...,,,:;;iift1fti;,:,iG1
+                     1t;,           .        .  .. ......  .....  .....    ...       ...,,:;:.i1i1i:;ittfCi
+                    fi,... . ..         . ......  .              .. .     .              ..:;:.,::;:,,:1GLt
+                   t;:::,. ...     . .,::,::,,,,,,....                         .           .:1t:  .::.,:t0G;
+                  t:::::,.,.,..  .    .,,,:.,.,.::,,,.,..,,,,...                            ..1ff1i;1i;::t0f
+                 t:::,,::.,:,,.,;    .,,:;i.,.;,:i;ii;i;iiiii;;;;,,,. ....                   .,;1Ct;:;1fi;iLi
+                t,,...,:..i;:,;;,..  .::iii:;:iiitttfffffffffffffff1ii1i;;;,...              .:i;:t1i;;1t1tfC
+               1;,...... :;:i::,:,,  .:ittt11tttfffLLLLLLCCCLCCCCCCCLCLLLfft1i;:,,.. .       .;;i,.i11:,;tfftt
+               t,,..... ,,.:,..:i.,.,.:itffffffffffLLLLLLLLLCCCCCCCCCCCCCCCLLft11ii;::::,..  .:::i.:;;i;:.:iC01
+               t:.....,,,....  ,...,..:1tfLLffffffffffffffLLffLCCLLLLLLCCCCCCLfftt11i;;::,..  ,:.:1 ..i;::;,:1G1
+              1i,.,. ,:,....  ...,...,;1ffffffffttttftfffffLLLLLLLLLLLLLLLLLLLfffft1i;;::,,.  .,, ::  .:;:,:ifif
+              t:,,., ,:,....   .... .,;tftttttttttttttttttfffffffffffLLLLLLLLLLLfft11i;::,,..  .: ,,,  .,;;::;LG;
+              t,........ .,......   .:;1tt1tttttttttttttfffffftfffffLLLLLLLLLLLLLffft1i;:,..   .:  ,,.  .,i1:itC
+              t,,...............    ,;1ttt1111tttttfffffffLLLLLLLLLfffLLLLLffLfffffft11i:,..   .,. ..:. . ,t11Cf
+              t:..  ..........    .:1ffft11ttttttttttffffLLLLLCLLCLLLLLLLLLfffffLLLfftt1i:,,.   ..  .,; . .i11ft
+              Li.. ........,.   .,ifffftttttttffffffffffLLLLLCLCCCCCCLLCLLfLffLLLLLLLfffti;:,.  ..    ::...;:tfi
+              Li.,... ......  ..;tfffftttfffftttfLLLLLLLLLLLLLLLCCCCCCCCCCCLLLLCCCCCCCCLLt1;:::.,    .,i;,,11ff
+              1t..... ..... .:i1fffftff1i;:,....:i1ttffLLLLLLLLLLCCCGGCCCCCCCCCCGGCGCGGCLff1;:,:..     ;;;;LGC
+               f:,.. ..... ,ifLLffftti:.  ,,,,:::::,,,:i1itffLLLLLLCCCCCCCCCCCCCCGCCCGGGCCLf1i:,.:,. .,,i1i;fi
+               t;,....... .1LLfffft1:..1ft1i;;;;;:;ii111tt1ttftttffffffLLCLLLCLLLCCCCCGGGGGCLf11;::.  ,;.;i1i
+                1,.. ...  iLLffftt1;:,t1,:;i111ii;:,,.. . ,:i1fCGCfffffLLLLLLffffffLfftfffffLLf1i:i;  .:;it
+                i,.  ... .fLLfftftiiitC1ttfffffffft1ii;;::,...,,:;tfi;i1ttfffftttttLff11ii;i;;;;;;LL, ,:ii
+            tGGCf1,    .,:ttttttftfL1ttttffffttfffftt1ii;;:;;::,,.,if:;i111i;,.;11i;:::;iiiii1tfffC0L:;ii
+           1t1fCCLt:.    :1tftt111111Gti1ii;::...     ,..,,,,::::::;Litffti:,:1;,:::,,,:,,,,:::::it:1f0G1
+           fi11tLLLf1;. .tfffftfft11tCi;:,,....;.... .1:   ...,:;;iffLCGGCftfLf;;;;:;;i1tfLLLffftii:fLfC0;
+           fi11tLLffft. ifffffffttt1tC1i;;:;i1111iii1ii;;,..,,::;i1L1tfLLCt,.L,.......,:;itfLCCCCtttLLLLG1
+           t111fLLLft1 ,fLffffttttttfCtt11ii;;iii1i1ii::::::;i1i;1LtitfLLftt;L:.... . . ;:.,;1fLLGCLfLCGCf
+           ;LttLLffti; ifLfffttttttfLGffffttttttttttttt1iitttt1ii1LifLCGGGfLfLt;::;11i1i1i;:,:1LLG1tfffLLL8L
+            fftCft1;,.,tLffffttttttfL0ffLLLLLLLLLLLLffttfLfft1iiifitffLCCGCftLLLti;;;i1ttttfLffLCCtffffLG0t
+            ;LtCfi;::,:fLffftttt1ttffGLffLLLCCCCLLLffLLLLLft11iiL1ttffLLCGGGLLCCCLfffffftffCGGCLG8ftfffLCC
+             ffLL1ii1;;fLfffttttttfffL0LfffffLLLLLLLCCCCLft1ii1t;1ttttfCGGGGLtGCCGCCLLCCCCCLLLG000ttfffGLt
+             iLtLfi;;,:tLffftttftfttfffGGLfffffLLLLLCCLLLti::1t;ittttfLGG0000fCLCCGGGCCCLLLLCG088GttffCCL
+              Lf1ffi;.:1fffftttffffftffffLCGGGCCLLLLLLLfti;iffLftfffffLCCC0000CffLCGGGGCCCCCCCG00LttfLGC;
+              1Lf1tLt,:itffttttffffttttttttftLCCGGGGGGGCLfftLCCLffttttfLLLCCCCGGtffLCCGCCGGCLLCCGftfLGCi
+              ;LLffLt,:;i1ttttffffftttttt11tttttttttt11i;:1LLLti;::itffLLLLCLfCGCLfLLCCCCCCCCCCCGLfCGCi
+               CCLff1::;i;i1ttftfffttft1111tttttttttt111i::tt:.,,,:;;tffft;. ;fCtfCGGGGGGGGGGGGG008GL;
+               CCLLtf;,;i:;;i1tffffftttttffffLLLLLLLLffff1;::::;ii;:;1ttft1;:;1tiiittfffLCGGGGCCGG0C;
+               fGCCCL;,:;i;;;;1ttLffffffLfLLLLLLLLLLLLLLLLLft1;:...,:i;ii11iifLLf1iii111tLCCCCCCGG0f
+                tCCLf:.;i1i;;:;;itfffffffLLLLLLLLLLLLLLLLft1;,    .:;;..,,:;LG00GCLfftfLLLCCCCCGGG01
+                  ;;i;,:;ii:;;;;i1ttffLffLLLLLLLfffff1ii;,,..    .,;,:.  ...:iLGGGGCLLLLCCCCCCGGGGC:
+                     i:::;;;;;iit1ittffLfLLLLLLfftii:.. .,,.,:;;itLLt1t1ii::,.:1LCGGCLLLCCCCCGGGGCt:
+                     ii,::;;iiti111111ttffLLLLft;:,.   .:i1t111111i1tLLLffft1i:::;iLCCLLLCCCGGGCCL1:
+                     ii,:;i;ii1;it1;;;;ittfLLLf;,.   .,;111111111iiiittttfffff1:.,:;tLCCCCCCCCLLf11
+                     ii,:;iii1i;;ii;iiiitiftff1.    ..  ,:;;:;::::::::::;;iii11;...,;1LCCCCLLLftt1i
+                     ;1,,,:;:i1;11;iii;;1i1tti,    . .:::;i1tttfLGCCGLLLGGCLf: .,. .:;fGGCLffttf1i
+                      t:...,,;;ii1;iiiii1t11;: .. .,;i11t11tt1ttffLLffLLLLLLLfi,.   ,:1CGLft1ttti1
+                      t1. .,,,;::;iiii;i1i1i:,..,:;1tftttt1111ttftffffffLffLLLL1:,..;,iffftt11f11:
+                    .iLfi....,.,:,;;i:;:;;i:,.,::;1tffffff1;:,......,,:;ii1tfLLf1i;.,,1f1tttt1i;1
+                  ,.;8Lffi.  ..,,,,:,:,:::,,,..,:;i111tftt1;,,.         ,:1fLLLLti:.,ifit11111it
+                ,,. 08ftt1i.  .,,,,,,,:,.,..,.,,,,,::;;iii1;,......   ..:itfLCCLti;,;ttii;11i;t1
+               :,..:88Ltt11i,  ..,,,,,.,...........,,:::;;i1i:,ii:;,,,:ifCt1tttiii;:;1iii1;:,if
+              ::,. :88G11111i:.  ...,..... ... ......,.,,;:::;;:;;:,:,:i1tti;;:;;;:1i::;:::::t
+            :::,,.  C88L111i;i;,  ..,........ ........ ,,:,:,::;i,,::;:;1;;;;i;i;,,,:,,:,.:;t
+           ;::,,..  :080t111i;;i;,  ...,,. . ..., .. ...,, .,:;,.,...,.,:::i:i;i,.,,...,..1t
+         ;::,,,,..   t880t11ii;;;;:,. ........ .. ...,..:, .,,, .,.,.. .,..,:;;i,.....,,,1i
+       ;;:,,,,,....   L880ti1iiii;;;;,    ... .. ........,..,,...:,..., . .:i,::....  .;;
+     i;::,,,,,,.....  .C880fiiii;;;;;;;:..... .... ...  .,,....,.,,.,.,...,::.,,     ;C;
+ :::;:::,,,,,,.......  ,G088C;i1ii;i;;;::,.    ..... .......  .,.. ...,..  .. ...  ,tC00
+:,,::,,,,,,,,,,......   :G088G1,;iii;;i;;;;:,.    .    .  ... ..   ...     .    .:tLGLC08;
+,.,::,,,,,,,,,,,,.....   ;G0080L:,:;;i;i;i;;;;;:,.     .   ....    .         .:itfLCLifC08i
+..,:,,,,,,,,,,,,,......   ;G0000G1..:;;;;i;;iii;i;;;:,...               ..,:i1tffLLLi;1fG88i
+..,:,,,,,,,,,,,,,,......   ;GG0000L:.,,:;;;;iiiiiii1ii;;;;;;;:::::,::;i111tttfffLLLf.;11LG88i
+..::,,,,,,,,,,,,,,,,,....   ;GG0000Gt,.,::;;;;;;ii11111111111111111i1111ttttfffffff1 ;11fG088;,,.
+. ::,,,,,,,,,,,,,,,,,,,...   ;CGG0000Ci..,::;;;;;;;ii1111111t11111111ttttttttffffft: ;1tLLG08G:,,,,,.
+..::,,,,,,,,,,,,,,,,,,,...    ;CGG0000GL;.,,::;;;;;;;;;;i111111111111tttttttffffft1. ;1LfCG088f,,,,:,,::
+..::,,,,,,,,,,,,,,,,,,,....    iGGGG0000Gf;,,::;;;;;;;;;;;;;iiii11ttttttftttfffft1;  ;tLLCG0088i:,,,::,,:;;:
+..::,,,,,,,,,,,,,,,,,,......    1GGGGG0000Gf;:::;;iii111ii11111111ttttttttttttttti,  ;fLLGG00880,,,,,:::,,:::;i:
+..:,,,,,,,,,,,,,,,,,.........    tGGGCG008880Li:;;ii1tttttt1tt1ttttttttttttttttt1;.  ;LfCGGG088@f.,,,,::::,,,::;ii1i;

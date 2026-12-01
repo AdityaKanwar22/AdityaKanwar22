@@ -1,166 +1,91 @@
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:1a1b27,50:24283b,100:7aa2f7&height=200&section=header&text=Aditya%20Kanwar&fontSize=52&fontColor=ffffff&fontAlignY=38&desc=Full-Stack%20Developer%20%E2%80%A2%20Growth%20Marketing%20Intern%20%40%20Pazcare&descSize=16&descAlignY=60&animation=fadeIn" />
-
 <div align="center">
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=7AA2F7&center=true&vCenter=true&width=600&lines=Full-Stack+Developer+%7C+MERN+%26+Spring+Boot;Growth+Marketing+Intern+%40+Pazcare;Automating+MarTech+with+Claude+%2B+MCP;Building+where+engineering+meets+growth;Always+learning%2C+always+shipping+%F0%9F%9A%80" alt="Typing SVG" />
+<img src="assets/hero.svg" width="100%" alt="Terminal window introducing Aditya Kanwar: MarTech and full-stack developer, Growth Marketing Intern at Pazcare, automating MarTech with Claude and MCP" />
 
-<a href="https://www.linkedin.com/in/aditya-kanwar22"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
-<a href="https://mail.google.com/mail/?view=cm&to=adityakanwar22@gmail.com"><img src="https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
-<a href="https://github.com/AdityaKanwar22"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
-<img src="https://komarev.com/ghpvc/?username=AdityaKanwar22&style=for-the-badge&color=7AA2F7&label=PROFILE+VIEWS" alt="Profile views" />
+<a href="https://www.linkedin.com/in/aditya-kanwar22"><img src="assets/links/linkedin.svg" height="46" alt="LinkedIn: aditya-kanwar22" /></a>
+<a href="https://mail.google.com/mail/?view=cm&to=adityakanwar22@gmail.com"><img src="assets/links/email.svg" height="46" alt="Email: adityakanwar22@gmail.com" /></a>
 
 </div>
 
-## 👨‍💻 About Me
+<img src="assets/divider.svg" width="100%" alt="" />
 
-<table>
-<tr>
-<td width="60%" valign="top">
+## `whoami`
 
-- 🎓 Final-year **B.E. Computer Science** at **Chitkara University** (2023 – 2027)
-- 📈 **Growth Marketing Intern @ Pazcare**: email campaigns, CRM, SQL reporting and analytics
-- 🤖 Automates marketing-tech workflows at Pazcare using **Claude + MCP** (Model Context Protocol)
-- 🛠️ Builds with the **MERN stack**, **Java** and **Spring Boot**: auth, payments, admin dashboards, REST APIs
-- 🎯 Interested in **full-stack development**, **marketing tech** and **data-driven growth**
-- 🌱 Currently learning **Google Ads & performance marketing**
-- 📫 Reach me at **adityakanwar22@gmail.com**
+<img src="assets/portrait/whoami.svg" width="100%" alt="Terminal running whoami: an ASCII portrait of Aditya Kanwar generated from his photo, next to a summary: MarTech and full-stack developer, Growth Marketing Intern at Pazcare, B.E. CSE at Chitkara University (2023 to 2027), stack Java, MERN, Spring Boot and FastAPI, learning Google Ads and performance marketing, open to opportunities" />
 
-</td>
-<td width="40%" valign="top">
+## `cat about.md`
 
-```js
-const aditya = {
-  role: ["Full-Stack Dev", "Growth Marketer"],
-  stack: ["MERN", "Java", "Spring Boot"],
-  currently: "Intern @ Pazcare",
-  automating: "MarTech with Claude + MCP",
-  learning: ["Google Ads", "AI Workflows"],
-  openTo: "Opportunities 🚀"
-};
-```
+<img src="assets/intro.svg" width="100%" alt="Chat-style introduction. Aditya is a final-year B.E. CSE student at Chitkara University working where marketing meets engineering. At Pazcare he runs email campaigns, CRM and SQL reporting, automating the repetitive parts with Claude and MCP. On the engineering side he built Ventrio, ShopSphere and AlgoTracker. He likes to measure first, automate what repeats and ship small. Next: Google Ads and performance marketing; open to MarTech and full-stack opportunities." />
 
-</td>
-</tr>
-</table>
+## `ls ~/stack`
 
-## 🧰 Tech Stack
+<img src="assets/stack.svg" width="100%" alt="Tech stack. Languages: Java, C++, Python, JavaScript. Frontend: React, Redux, Next.js, Tailwind, HTML, CSS. Backend: Node.js, Express, Spring Boot, FastAPI. Databases: MongoDB, MySQL, PostgreSQL. Cloud and tools: AWS, Azure, Docker, Git, GitHub, Postman. MarTech and AI: Claude, MCP, Listmonk, Zoho CRM, Google Analytics, Google Ads." />
 
-<div align="center">
+<img src="assets/divider.svg" width="100%" alt="" />
 
-**Used in my projects**
+## `ls ~/projects`
 
-<img src="https://skillicons.dev/icons?i=java,js,c,react,redux,tailwind,vite,html,css&perline=9" />
-<br/>
-<img src="https://skillicons.dev/icons?i=nodejs,express,spring,mongodb,docker,git,github,vscode,postman&perline=9" />
+<a href="https://github.com/AdityaKanwar22/Ventrio"><img src="assets/projects/ventrio.svg" width="100%" alt="Ventrio: invest on evidence. Startup discovery, AI-assisted diligence and security in one platform, built with Next.js 16, FastAPI, PostgreSQL 17 and OpenRouter, hosted on Azure. Proof marks show whether each figure is reported, flagged, verified or estimated." /></a>
 
-**Familiar with**
+<p align="center"><a href="https://ventrio-demo.vercel.app"><b>Live demo</b></a> &nbsp;·&nbsp; <a href="https://github.com/AdityaKanwar22/Ventrio">Repository</a></p>
 
-![C++](https://img.shields.io/badge/C++-00599C?style=flat-square&logo=cplusplus&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![AWS](https://img.shields.io/badge/AWS-232F3E?style=flat-square&logo=amazonwebservices&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
-![DSA](https://img.shields.io/badge/DSA-7AA2F7?style=flat-square)
-![OOP](https://img.shields.io/badge/OOP-7AA2F7?style=flat-square)
-![DBMS](https://img.shields.io/badge/DBMS-7AA2F7?style=flat-square)
-![OS](https://img.shields.io/badge/Operating_Systems-7AA2F7?style=flat-square)
+<a href="https://github.com/AdityaKanwar22/ShopSphere"><img src="assets/projects/shopsphere.svg" width="100%" alt="ShopSphere: MERN e-commerce platform with a customer storefront and an admin panel on one Express API, with MongoDB, Stripe and Razorpay payments, Cloudinary media, Argon2 hashing, JWT auth, CSRF tokens and rate limiting." /></a>
 
-**Marketing tech**
+<p align="center"><a href="https://github.com/AdityaKanwar22/ShopSphere">Repository</a></p>
 
-![Listmonk](https://img.shields.io/badge/Listmonk-0055D4?style=flat-square&logo=maildotru&logoColor=white)
-![Zoho CRM](https://img.shields.io/badge/Zoho_CRM-E42527?style=flat-square&logo=zoho&logoColor=white)
-![SQL](https://img.shields.io/badge/SQL-336791?style=flat-square&logo=postgresql&logoColor=white)
-![Google Analytics](https://img.shields.io/badge/Google_Analytics-E37400?style=flat-square&logo=googleanalytics&logoColor=white)
-![Excel](https://img.shields.io/badge/Excel-217346?style=flat-square&logo=microsoftexcel&logoColor=white)
-![Canva](https://img.shields.io/badge/Canva-00C4CC?style=flat-square&logo=canva&logoColor=white)
-![Claude](https://img.shields.io/badge/Claude-D97757?style=flat-square&logo=claude&logoColor=white)
-![MCP](https://img.shields.io/badge/MCP-000000?style=flat-square&logo=modelcontextprotocol&logoColor=white)
+<a href="https://github.com/AdityaKanwar22/AlgoTracker"><img src="assets/projects/algotracker.svg" width="100%" alt="AlgoTracker: Java console app that benchmarks sorting, searching and graph algorithms. In a real run on 5,000 random integers, Quick Sort took 0.295 ms and Bubble Sort 14.724 ms." /></a>
 
-</div>
+<p align="center"><a href="https://github.com/AdityaKanwar22/AlgoTracker">Repository</a></p>
 
-## 🚀 Featured Projects
+## `cat experience.log`
 
-<div align="center">
-<a href="https://github.com/AdityaKanwar22/ShopSphere"><img width="49%" src="https://github-readme-stats.vercel.app/api/pin/?username=AdityaKanwar22&repo=ShopSphere&theme=tokyonight&hide_border=true&description_lines_count=2" /></a>
-<a href="https://github.com/AdityaKanwar22/AlgoTracker"><img width="49%" src="https://github-readme-stats.vercel.app/api/pin/?username=AdityaKanwar22&repo=AlgoTracker&theme=tokyonight&hide_border=true&description_lines_count=2" /></a>
-<a href="https://github.com/AdityaKanwar22/bfhl-api"><img width="49%" src="https://github-readme-stats.vercel.app/api/pin/?username=AdityaKanwar22&repo=bfhl-api&theme=tokyonight&hide_border=true&description_lines_count=2" /></a>
-</div>
+**Growth Marketing Intern · Pazcare** <sub>current</sub><br />
+Email campaigns, CRM and SQL reporting and analytics, with marketing-tech workflows automated through Claude + MCP (Model Context Protocol).
 
-<details open>
-<summary><b>🛒 ShopSphere: MERN E-commerce Platform</b></summary>
-<br/>
-
-A full-stack store with a customer storefront and a separate admin panel.
-- 🔐 JWT + bcrypt auth, Helmet security headers and rate limiting
-- 💳 Payments through **Stripe** and **Razorpay**; product images on Cloudinary
-- 📊 Admin panel for products, orders, reviews and users; cart and wishlist
-
-![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white) ![Express](https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white) ![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB) ![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white) ![Stripe](https://img.shields.io/badge/Stripe-635BFF?style=flat-square&logo=stripe&logoColor=white) ![Razorpay](https://img.shields.io/badge/Razorpay-0C2451?style=flat-square&logo=razorpay&logoColor=white) ![Cloudinary](https://img.shields.io/badge/Cloudinary-3448C5?style=flat-square&logo=cloudinary&logoColor=white)
-</details>
-
-<details open>
-<summary><b>📊 AlgoTracker: Algorithm Performance Analyzer</b></summary>
-<br/>
-
-A modular Java console app that benchmarks algorithms on generated test data.
-- ⚡ Sorting, searching and graph algorithm implementations
-- 📈 Performance tracking and comparison, with exportable results
-
-![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white) ![OOP](https://img.shields.io/badge/OOP-7AA2F7?style=flat-square) ![DSA](https://img.shields.io/badge/Data_Structures-7AA2F7?style=flat-square)
-</details>
-
-<details open>
-<summary><b>🌐 BFHL API: Spring Boot REST Service</b> · <a href="https://bfhl-api-5dl3.onrender.com">Live</a></summary>
-<br/>
-
-A REST API supporting mathematical operations and AI-generated responses through the OpenRouter API.
-- 🔌 `POST /bfhl` and `GET /health` endpoints
-- 🐳 Containerised with Docker and deployed on Render
-
-![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white) ![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=flat-square&logo=springboot&logoColor=white) ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white) ![Render](https://img.shields.io/badge/Render-46E3B7?style=flat-square&logo=render&logoColor=black)
-</details>
-
-## 🏆 Leadership
-
-| Role | Organisation | Duration |
+| Leadership | Organisation | When |
 |---|---|---|
-| 🎪 Organising Team | DGIT Squad | Aug 2024 – Jul 2026 |
-| 🛡️ Discipline Team | IEEE-CIET Student Branch | Aug 2023 – Sep 2025 |
+| Organising Team | DGIT Squad | Aug 2024 – Jul 2026 |
+| Discipline Team | IEEE-CIET Student Branch | Aug 2023 – Sep 2025 |
 
-## 📜 Certifications
-
-<details open>
-<summary><b>💻 Technology</b></summary>
-<br/>
+## `ls ~/certs`
 
 | Specialization | Issuer | Completed | Credential |
 |---|---|---|---|
-| ⚛️ The Complete Quantum Computing Course for Beginners | Packt | Nov 2026 | [![Verify](https://img.shields.io/badge/Verify-0056D2?style=flat-square&logo=coursera&logoColor=white)](https://www.coursera.org/account/accomplishments/specialization/L5V0LNQ03HE1) |
-| 🤖 IBM AI Enterprise Workflow | IBM | Oct 2026 | [![Verify](https://img.shields.io/badge/Verify-0056D2?style=flat-square&logo=coursera&logoColor=white)](https://www.coursera.org/account/accomplishments/specialization/PFKF18JD7EGW) |
-| ☁️ SAP S/4HANA: From ABAP to Cloud-Ready Applications | Board Infinity | Sep 2026 | [![Verify](https://img.shields.io/badge/Verify-0056D2?style=flat-square&logo=coursera&logoColor=white)](https://www.coursera.org/account/accomplishments/specialization/DTF9OG6K8B74) |
-| 🔣 Introductory C Programming | Duke University | Apr 2024 | [![Verify](https://img.shields.io/badge/Verify-0056D2?style=flat-square&logo=coursera&logoColor=white)](https://www.coursera.org/account/accomplishments/specialization/2C2QT8RPGKVK) |
-</details>
+| The Complete Quantum Computing Course for Beginners | Packt | Nov 2026 | [verify ↗](https://www.coursera.org/account/accomplishments/specialization/L5V0LNQ03HE1) |
+| IBM AI Enterprise Workflow | IBM | Oct 2026 | [verify ↗](https://www.coursera.org/account/accomplishments/specialization/PFKF18JD7EGW) |
+| SAP S/4HANA: From ABAP to Cloud-Ready Applications | Board Infinity | Sep 2026 | [verify ↗](https://www.coursera.org/account/accomplishments/specialization/DTF9OG6K8B74) |
+| Software Product Management | University of Alberta | Aug 2026 | [verify ↗](https://www.coursera.org/account/accomplishments/specialization/Y4169FTDILN0) |
+| Protecting Business Innovation | HKUST | Aug 2024 | [verify ↗](https://www.coursera.org/account/accomplishments/specialization/TWF9E7K2EHFI) |
+| Digital Transformation in Financial Services | Copenhagen Business School | May 2024 | [verify ↗](https://www.coursera.org/account/accomplishments/specialization/EKRQKCZKEG2N) |
+| Introductory C Programming | Duke University | Apr 2024 | [verify ↗](https://www.coursera.org/account/accomplishments/specialization/2C2QT8RPGKVK) |
+| Finance for Everyone | McMaster University | Nov 2023 | [verify ↗](https://www.coursera.org/account/accomplishments/specialization/ZPZJ9MWSNY7L) |
 
-<details open>
-<summary><b>📦 Product & Business</b></summary>
-<br/>
+<sub>All Coursera specializations.</sub>
 
-| Specialization | Issuer | Completed | Credential |
-|---|---|---|---|
-| 🧭 Software Product Management | University of Alberta | Aug 2026 | [![Verify](https://img.shields.io/badge/Verify-0056D2?style=flat-square&logo=coursera&logoColor=white)](https://www.coursera.org/account/accomplishments/specialization/Y4169FTDILN0) |
-| 💡 Protecting Business Innovation | HKUST | Aug 2024 | [![Verify](https://img.shields.io/badge/Verify-0056D2?style=flat-square&logo=coursera&logoColor=white)](https://www.coursera.org/account/accomplishments/specialization/TWF9E7K2EHFI) |
-| 🏦 Digital Transformation in Financial Services | Copenhagen Business School | May 2024 | [![Verify](https://img.shields.io/badge/Verify-0056D2?style=flat-square&logo=coursera&logoColor=white)](https://www.coursera.org/account/accomplishments/specialization/EKRQKCZKEG2N) |
-| 💰 Finance for Everyone | McMaster University | Nov 2023 | [![Verify](https://img.shields.io/badge/Verify-0056D2?style=flat-square&logo=coursera&logoColor=white)](https://www.coursera.org/account/accomplishments/specialization/ZPZJ9MWSNY7L) |
-</details>
+<img src="assets/divider.svg" width="100%" alt="" />
 
-⏳ **In progress:** Social Media Marketing in Practice (Coursera)
+## `./activity`
 
-## 📊 GitHub Stats
+<img src="assets/generated/stats.svg" width="100%" alt="GitHub activity for the last 12 months: total contributions, current and longest streaks, active days, best day and contributions per month. Updated automatically by a GitHub Action in this repository." />
+
+<img src="assets/generated/contributions.svg" width="100%" alt="Contribution calendar for the last year, with each day dropping into place, and most-used languages by code size. Updated automatically by a GitHub Action in this repository." />
+
+## `tail -f learning.log`
+
+<img src="assets/learning.svg" width="100%" alt="Currently learning: Google Ads and performance marketing (self-study), Social Media Marketing in Practice (Coursera, in progress), and AI workflows with Claude and MCP (on the job at Pazcare)." />
+
+## `./connect.sh`
 
 <div align="center">
-  <img height="165" src="https://github-readme-stats.vercel.app/api?username=AdityaKanwar22&show_icons=true&theme=tokyonight&hide_border=true&hide=stars,contribs&rank_icon=github" alt="GitHub stats" />
-  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=AdityaKanwar22&layout=compact&theme=tokyonight&hide_border=true" alt="Top languages" />
-  <br/>
-  <img src="https://streak-stats.demolab.com?user=AdityaKanwar22&theme=tokyonight&hide_border=true" alt="Contribution streak" />
+
+<img src="assets/avatar/avatar-animated.webp" width="150" alt="Aditya Kanwar's photo, scanned into ASCII art and back" />
+
+<br /><br />
+
+<a href="https://www.linkedin.com/in/aditya-kanwar22"><img src="assets/links/linkedin.svg" height="46" alt="LinkedIn: aditya-kanwar22" /></a>
+<a href="https://mail.google.com/mail/?view=cm&to=adityakanwar22@gmail.com"><img src="assets/links/email.svg" height="46" alt="Email: adityakanwar22@gmail.com" /></a>
+<a href="https://github.com/AdityaKanwar22"><img src="assets/links/github.svg" height="46" alt="GitHub: AdityaKanwar22" /></a>
+
 </div>
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:7aa2f7,50:24283b,100:1a1b27&height=120&section=footer" />
+<img src="assets/footer.svg" width="100%" alt="Terminal closing line: thanks for stopping by, the inbox is always open." />
