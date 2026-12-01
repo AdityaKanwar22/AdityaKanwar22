@@ -66,9 +66,13 @@ Building marketing automation with Claude and the Model Context Protocol (MCP).
 
 ## `./activity`
 
-<img src="assets/generated/stats.svg" width="100%" alt="GitHub activity for the last 12 months: total contributions, current and longest streaks, active days, best day and contributions per month. Updated automatically by a GitHub Action in this repository." />
+<img src="assets/generated/dashboard.svg" width="100%" alt="GitHub stats dashboard: 3D bar chart of commits, pull requests, repositories, issues, stars and followers; a rotating donut of most-used languages; total contributions, current streak and longest streak. Updated automatically by a GitHub Action in this repository." />
+
+<img src="assets/generated/activity.svg" width="100%" alt="Contribution activity over the last year as a 3D mountain chart, one point per week, with the busiest weeks labelled. Updated automatically." />
 
 <img src="assets/generated/contributions.svg" width="100%" alt="Contribution calendar for the last year, with each day dropping into place, and most-used languages by code size. Updated automatically by a GitHub Action in this repository." />
+
+<img src="assets/generated/trophies.svg" width="100%" alt="Trophy cabinet: trophies for commits, repositories, pull requests, active days, longest streak and languages, with bronze to platinum tiers based on real counts. Updated automatically." />
 
 ## `tail -f learning.log`
 
