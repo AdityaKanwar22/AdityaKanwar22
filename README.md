@@ -11,7 +11,7 @@
 
 ## `whoami`
 
-<img src="assets/portrait/whoami.svg" width="100%" alt="Terminal running whoami: an ASCII portrait of Aditya Kanwar generated from his photo, next to a summary: MarTech and full-stack developer, Growth Marketing Intern at Pazcare, B.E. CSE at Chitkara University (2023 to 2027), stack Java, MERN, Spring Boot and FastAPI, learning Google Ads and performance marketing, open to opportunities" />
+<img src="assets/portrait/whoami.svg" width="100%" alt="Terminal running whoami: an ASCII portrait of Aditya Kanwar generated from his photo that glitches, then is scanned back into a clean image, next to a summary: MarTech and full-stack developer, Growth Marketing Intern at Pazcare, B.E. CSE at Chitkara University (2023 to 2027), stack Java, MERN, Spring Boot and FastAPI, learning Google Ads and performance marketing, open to opportunities" />
 
 ## `cat about.md`
 
