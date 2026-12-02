@@ -77,7 +77,7 @@ def hero():
         if b:
             runs.append(("  " + b, DIM))
         doc.spans(36, 110 + i * 21, runs, size=13, extra=f'style="animation:in .2s linear {1.25 + i * 0.22:.2f}s both"')
-    doc.text(34, 228, "Aditya Kanwar", size=60, kind="sans", weight=800, fill="url(#name)", extra=fade(2.0, 0.7))
+    doc.text(34, 228, "Aditya Kanwar", size=60, kind="sans", weight=700, fill="url(#name)", extra=fade(2.0, 0.7))
     phrases = [
         "Growth Marketing Intern @ Pazcare",
         "Full-stack: MERN · Spring Boot · FastAPI",
@@ -154,7 +154,7 @@ def intro():
     lh = size * 1.45
     head_h = 64
     q_max, a_max = 440, 520
-    layout = [(wrap(q, q_max, size), wrap(a, a_max, size)) for q, a in CHAT]
+    layout = [(wrap(q, q_max, size), wrap(a, a_max, size, weight=600)) for q, a in CHAT]
     body = sum(len(ql) * lh + 20 + 12 + len(al) * lh + 20 + 20 for ql, al in layout)
     height = int(48 + head_h + 26 + body + 74)
     doc = Doc(W, height, "Animated chat interview: a hiring manager asks Aditya about his background, his role as Growth Marketing Intern at Pazcare building automation with Claude and MCP, his projects Ventrio, ShopSphere and AlgoTracker, his approach to work, and his next focus.")
@@ -197,7 +197,7 @@ def intro():
             doc.raw("</g>")
             continue
         st = keyframes(doc, f"k{i}", start, hold_end, cycle)
-        widths = [text_width(l, size) for l in lines]
+        widths = [text_width(l, size, weight=600 if kind == "a" else 400) for l in lines]
         bw = max(widths) + 34
         bh = len(lines) * lh + 20
         if kind == "q":
@@ -267,8 +267,8 @@ def chips(doc, x, y, items, delay):
 
 
 def card_text(doc, name, tag, tagline, bullets, tech):
-    doc.text(36, 96, name, size=30, kind="sans", weight=800, fill="#FFFFFF", extra=fade(0.5))
-    tw = text_width(name, 30, "sans", 800)
+    doc.text(36, 96, name, size=30, kind="sans", weight=700, fill="#FFFFFF", extra=fade(0.5))
+    tw = text_width(name, 30, "sans", 700)
     tagw = text_width(tag, 11, "mono", 700) + 18
     doc.raw(f'<g style="animation:up .4s ease-out .7s both"><rect x="{36 + tw + 14}" y="76" width="{tagw:.1f}" height="22" rx="11" fill="none" stroke="{GREEN_DIM}"/>')
     doc.text(36 + tw + 14 + 9, 91, tag, size=11, fill=GREEN, weight=700)

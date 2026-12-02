@@ -27,12 +27,37 @@ TEAL = "#28C840"
 FONT_FILES = {
     ("mono", 400): "jetbrains-mono-latin-400-normal.woff2",
     ("mono", 700): "jetbrains-mono-latin-700-normal.woff2",
-    ("sans", 400): "inter-latin-400-normal.woff2",
-    ("sans", 600): "inter-latin-600-normal.woff2",
-    ("sans", 800): "inter-latin-800-normal.woff2",
 }
 
-FAMILY = {"mono": "JBM", "sans": "INT"}
+FAMILY = {"mono": "JBM", "sans": "GS"}
+FALLBACK = {"mono": "monospace", "sans": "sans-serif"}
+
+GS_CACHE = Path(__file__).resolve().parent / ".cache" / "generalsans"
+GS_FILES = {400: "GeneralSans-Regular.woff2", 600: "GeneralSans-Semibold.woff2", 700: "GeneralSans-Bold.woff2"}
+GS_API = "https://api.fontshare.com/v2/css?f[]=general-sans@400,600,700&display=swap"
+
+
+def sans_weight(weight):
+    return 400 if weight < 500 else (600 if weight < 700 else 700)
+
+
+def general_sans(weight):
+    path = GS_CACHE / GS_FILES[sans_weight(weight)]
+    if not path.exists():
+        import re
+        import urllib.request
+
+        GS_CACHE.mkdir(parents=True, exist_ok=True)
+        req = urllib.request.Request(GS_API, headers={"User-Agent": "Mozilla/5.0"})
+        css = urllib.request.urlopen(req, timeout=30).read().decode()
+        for block in css.split("@font-face")[1:]:
+            w = int(re.search(r"font-weight:\s*(\d+)", block).group(1))
+            url = re.search(r"url\('?([^')]+\.woff2)'?\)", block).group(1)
+            url = "https:" + url if url.startswith("//") else url
+            if w in GS_FILES:
+                data = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=30).read()
+                (GS_CACHE / GS_FILES[w]).write_bytes(data)
+    return path
 
 
 def esc(text):
@@ -59,10 +84,18 @@ def subset_font(path, text):
 
 def font_css(text_by_face):
     rules = []
+    done = set()
     for (kind, weight), text in text_by_face.items():
         if not text:
             continue
-        data = subset_font(FONTS / FONT_FILES[(kind, weight)], text)
+        if kind == "sans":
+            weight = sans_weight(weight)
+            if weight in done:
+                continue
+            done.add(weight)
+            data = base64.b64encode(general_sans(weight).read_bytes()).decode()
+        else:
+            data = subset_font(FONTS / FONT_FILES[(kind, weight)], text)
         rules.append(
             f"@font-face{{font-family:{FAMILY[kind]};font-weight:{weight};"
             f"src:url(data:font/woff2;base64,{data}) format('woff2');}}"
@@ -74,9 +107,9 @@ _METRICS = {}
 
 
 def _metrics(kind, weight):
-    key = (kind, weight)
+    key = (kind, sans_weight(weight) if kind == "sans" else weight)
     if key not in _METRICS:
-        font = TTFont(FONTS / FONT_FILES[key])
+        font = TTFont(general_sans(weight) if kind == "sans" else FONTS / FONT_FILES[key])
         _METRICS[key] = (font.getBestCmap(), font["hmtx"].metrics, font["head"].unitsPerEm)
     return _METRICS[key]
 
@@ -122,7 +155,7 @@ class Doc:
         self.note(kind, weight, content)
         c = f' class="{cls}"' if cls else ""
         self.parts.append(
-            f'<text x="{x}" y="{y}" font-family="{FAMILY[kind]}, monospace" font-size="{size}" '
+            f'<text x="{x}" y="{y}" font-family="{FAMILY[kind]}, {FALLBACK[kind]}" font-size="{size}" '
             f'font-weight="{weight}" fill="{fill}" text-anchor="{anchor}"{c} {extra}>{esc(content)}</text>'
         )
 
@@ -135,7 +168,7 @@ class Doc:
             inner.append(f'<tspan fill="{fill}" font-weight="{weight}">{esc(content)}</tspan>')
         c = f' class="{cls}"' if cls else ""
         self.parts.append(
-            f'<text x="{x}" y="{y}" font-family="{FAMILY[kind]}, monospace" font-size="{size}" '
+            f'<text x="{x}" y="{y}" font-family="{FAMILY[kind]}, {FALLBACK[kind]}" font-size="{size}" '
             f'xml:space="preserve"{c} {extra}>{"".join(inner)}</text>'
         )
 
