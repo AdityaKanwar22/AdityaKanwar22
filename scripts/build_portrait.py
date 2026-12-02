@@ -145,7 +145,7 @@ def build_whoami(grid):
     )
     import random
     rng = random.Random(22)
-    bands = 14
+    bands = 8
     bh = ph / bands
     for b in range(bands):
         doc.defs.append(f'<clipPath id="b{b}"><rect x="0" y="{top + b * bh:.1f}" width="{width}" height="{bh + 0.5:.1f}"/></clipPath>')
@@ -153,26 +153,26 @@ def build_whoami(grid):
     def jitter(n, amp):
         vals = []
         for _ in range(n):
-            vals.append(f"{rng.choice([0, 0, rng.uniform(-amp, amp), rng.uniform(-amp, amp) * 0.4]):.1f} 0")
+            vals.append(f"{rng.choice([0, 0, 0, 0, 0, rng.uniform(-amp, amp)]):.1f} 0")
         vals.append("0 0")
         return ";".join(vals)
 
     glitch = ['<g clip-path="url(#dirty)"><g>']
     glitch.append(
-        '<animate attributeName="opacity" values="1;.55;1;.85;.3;1;1;.7;1" dur="0.6s" calcMode="discrete" repeatCount="indefinite"/>'
+        '<animate attributeName="opacity" values="1;1;.85;1;1;1;.9;1" dur="0.8s" calcMode="discrete" repeatCount="indefinite"/>'
     )
     glitch.append(
-        f'<use href="#pm" fill="#FF3B6B" opacity=".6" x="-5"><animateTransform attributeName="transform" type="translate" values="{jitter(10, 14)}" dur="0.45s" calcMode="discrete" repeatCount="indefinite" additive="sum"/></use>'
-        f'<use href="#pm" fill="#29E6FF" opacity=".55" x="5"><animateTransform attributeName="transform" type="translate" values="{jitter(10, 14)}" dur="0.55s" calcMode="discrete" repeatCount="indefinite"/></use>'
+        f'<use href="#pm" fill="#FF3B6B" opacity=".28" x="-2"><animateTransform attributeName="transform" type="translate" values="{jitter(8, 3)}" dur="0.8s" calcMode="discrete" repeatCount="indefinite" additive="sum"/></use>'
+        f'<use href="#pm" fill="#29E6FF" opacity=".26" x="2"><animateTransform attributeName="transform" type="translate" values="{jitter(8, 3)}" dur="0.9s" calcMode="discrete" repeatCount="indefinite"/></use>'
     )
     for b in range(bands):
-        dur = rng.uniform(0.3, 0.7)
+        dur = rng.uniform(0.6, 1.0)
         glitch.append(
             f'<g clip-path="url(#b{b})"><use href="#p">'
-            f'<animateTransform attributeName="transform" type="translate" values="{jitter(12, 42)}" dur="{dur:.2f}s" calcMode="discrete" repeatCount="indefinite"/></use></g>'
+            f'<animateTransform attributeName="transform" type="translate" values="{jitter(10, 14)}" dur="{dur:.2f}s" calcMode="discrete" repeatCount="indefinite"/></use></g>'
         )
     noise_chars = "#@%$&*+=<>/\\|01"
-    for n in range(12):
+    for n in range(3):
         y = top + rng.uniform(0.05, 0.95) * ph
         length = rng.randint(18, 60)
         start_c = rng.randint(0, max(1, len(grid[0]) - length))
