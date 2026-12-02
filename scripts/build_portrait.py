@@ -105,16 +105,16 @@ def build_whoami(grid):
     doc.css.append(
         ".cmd{clip-path:inset(0 100% 0 0);animation:type 1s steps(30) .2s forwards}"
         "@keyframes type{to{clip-path:inset(0 0 0 0)}}"
-        ".r{opacity:0;animation:fade .35s ease-out forwards}"
         "@keyframes fade{to{opacity:1}}"
-        ".scan{animation:scan 7s linear 3s infinite;opacity:0}"
-        "@keyframes scan{0%{transform:translateY(0);opacity:0}5%{opacity:1}85%{opacity:1}100%{transform:translateY(" + str(int(len(grid) * lh)) + "px);opacity:0}}"
         ".i{opacity:0;animation:fade .4s ease-out forwards}"
         ".cur{animation:blink 1s steps(1) infinite}"
         "@keyframes blink{50%{opacity:0}}"
         + "".join(f".s{i}{{fill:{c}}}" for i, c in enumerate(SHADES))
     )
     x0 = 36
+    top = pad_top - font
+    ph = len(grid) * lh + font * 0.4
+    shaded, mono = [], []
     for r, row in enumerate(grid):
         runs = row_runs(row)
         if not runs:
@@ -124,21 +124,81 @@ def build_whoami(grid):
             doc.note("mono", 400, text)
             cls = f' class="s{shade}"' if shade >= 0 else ""
             inner.append(f"<tspan{cls}>{esc(text)}</tspan>")
-        delay = 0.9 + r * 0.028
-        doc.raw(
-            f'<text class="r" style="animation-delay:{delay:.3f}s" x="{x0}" y="{pad_top + r * lh:.1f}" '
-            f'font-family="JBM, monospace" font-size="{font}" xml:space="preserve">{"".join(inner)}</text>'
-        )
+        attrs = f'x="{x0}" y="{pad_top + r * lh:.1f}" font-family="JBM, monospace" font-size="{font}" xml:space="preserve"'
+        shaded.append(f'<text {attrs}>{"".join(inner)}</text>')
+        mono.append(f'<text {attrs}>{esc("".join(ch for ch, _ in row).rstrip())}</text>')
+    doc.defs.append(f'<g id="p">{"".join(shaded)}</g><g id="pm">{"".join(mono)}</g>')
+
+    cycle = 13.0
+    g0, g1 = 2.6, 5.4
+    k0, k1 = g0 / cycle, g1 / cycle
+    kt = f"0;{k0:.4f};{k1:.4f};1"
     doc.defs.append(
+        f'<clipPath id="clean"><rect x="0" y="{top:.1f}" width="{width}" height="0">'
+        f'<animate attributeName="height" values="0;0;{ph:.1f};{ph:.1f}" keyTimes="{kt}" dur="{cycle}s" repeatCount="indefinite"/></rect></clipPath>'
+        f'<clipPath id="dirty"><rect x="0" y="{top:.1f}" width="{width}" height="{ph + 40:.1f}">'
+        f'<animate attributeName="y" values="{top:.1f};{top:.1f};{top + ph:.1f};{top + ph:.1f}" keyTimes="{kt}" dur="{cycle}s" repeatCount="indefinite"/></rect></clipPath>'
         '<linearGradient id="scan" x1="0" y1="0" x2="0" y2="1">'
         f'<stop offset="0" stop-color="{GREEN}" stop-opacity="0"/>'
-        f'<stop offset=".85" stop-color="{GREEN}" stop-opacity=".16"/>'
-        f'<stop offset="1" stop-color="#C8FFE2" stop-opacity=".55"/></linearGradient>'
+        f'<stop offset=".8" stop-color="{GREEN}" stop-opacity=".22"/>'
+        f'<stop offset="1" stop-color="#E4FFF0" stop-opacity=".9"/></linearGradient>'
     )
-    doc.raw(f'<rect class="scan" x="{x0 - 6}" y="{pad_top - 40}" width="{portrait_w + 12}" height="34" fill="url(#scan)"/>')
+    import random
+    rng = random.Random(22)
+    bands = 14
+    bh = ph / bands
+    for b in range(bands):
+        doc.defs.append(f'<clipPath id="b{b}"><rect x="0" y="{top + b * bh:.1f}" width="{width}" height="{bh + 0.5:.1f}"/></clipPath>')
+
+    def jitter(n, amp):
+        vals = []
+        for _ in range(n):
+            vals.append(f"{rng.choice([0, 0, rng.uniform(-amp, amp), rng.uniform(-amp, amp) * 0.4]):.1f} 0")
+        vals.append("0 0")
+        return ";".join(vals)
+
+    glitch = ['<g clip-path="url(#dirty)"><g>']
+    glitch.append(
+        '<animate attributeName="opacity" values="1;.55;1;.85;.3;1;1;.7;1" dur="1.3s" calcMode="discrete" repeatCount="indefinite"/>'
+    )
+    glitch.append(
+        f'<use href="#pm" fill="#FF3B6B" opacity=".6" x="-5"><animateTransform attributeName="transform" type="translate" values="{jitter(10, 14)}" dur="0.9s" calcMode="discrete" repeatCount="indefinite" additive="sum"/></use>'
+        f'<use href="#pm" fill="#29E6FF" opacity=".55" x="5"><animateTransform attributeName="transform" type="translate" values="{jitter(10, 14)}" dur="1.1s" calcMode="discrete" repeatCount="indefinite"/></use>'
+    )
+    for b in range(bands):
+        dur = rng.uniform(0.7, 1.6)
+        glitch.append(
+            f'<g clip-path="url(#b{b})"><use href="#p">'
+            f'<animateTransform attributeName="transform" type="translate" values="{jitter(12, 42)}" dur="{dur:.2f}s" calcMode="discrete" repeatCount="indefinite"/></use></g>'
+        )
+    noise_chars = "#@%$&*+=<>/\\|01"
+    for n in range(12):
+        y = top + rng.uniform(0.05, 0.95) * ph
+        length = rng.randint(18, 60)
+        start_c = rng.randint(0, max(1, len(grid[0]) - length))
+        txt = "".join(rng.choice(noise_chars) for _ in range(length))
+        doc.note("mono", 400, txt)
+        frames = ";".join(rng.choice(["0", "0", "1", ".6"]) for _ in range(8)) + ";0"
+        glitch.append(
+            f'<text x="{x0 + start_c * cw:.1f}" y="{y:.1f}" font-family="JBM, monospace" font-size="{font}" fill="#C8FFE2" xml:space="preserve" opacity="0">{esc(txt)}'
+            f'<animate attributeName="opacity" values="{frames}" dur="{rng.uniform(0.6, 1.4):.2f}s" calcMode="discrete" repeatCount="indefinite"/></text>'
+        )
+    glitch.append("</g></g>")
+    doc.raw("".join(glitch))
+    doc.raw('<g clip-path="url(#clean)"><use href="#p"/></g>')
+    so = 0.0
+    doc.raw(
+        f'<rect x="{x0 - 8}" y="{top - 30:.1f}" width="{portrait_w + 16:.1f}" height="34" fill="url(#scan)" opacity="0">'
+        f'<animate attributeName="y" values="{top - 30:.1f};{top - 30:.1f};{top + ph - 30:.1f};{top + ph - 30:.1f}" keyTimes="{kt}" dur="{cycle}s" repeatCount="indefinite"/>'
+        f'<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;{k0 - 0.002:.4f};{k0:.4f};{k1:.4f};{k1 + 0.004:.4f};1" dur="{cycle}s" repeatCount="indefinite"/></rect>'
+        f'<rect x="{x0 - 8}" y="{top:.1f}" width="{portrait_w + 16:.1f}" height="1.6" fill="#E4FFF0" opacity="0">'
+        f'<animate attributeName="y" values="{top:.1f};{top:.1f};{top + ph:.1f};{top + ph:.1f}" keyTimes="{kt}" dur="{cycle}s" repeatCount="indefinite"/>'
+        f'<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;{k0 - 0.002:.4f};{k0:.4f};{k1:.4f};{k1 + 0.004:.4f};1" dur="{cycle}s" repeatCount="indefinite"/></rect>'
+    )
+    del so
 
     px = x0 + portrait_w + 34
-    base = 2.9
+    base = 5.6
     y = pad_top + 40
     doc.spans(px, y, [("aditya", GREEN, 700), ("@", MUTED), ("kanwar", GREEN, 700)], size=20, cls="i", extra=f'style="animation-delay:{base}s"')
     doc.raw(f'<path class="i" style="animation-delay:{base + 0.1}s" d="M{px} {y + 14}h{width - px - 46}" stroke="{BORDER}" stroke-dasharray="4 4"/>')
