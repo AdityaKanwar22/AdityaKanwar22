@@ -119,7 +119,12 @@ def text_width(text, size, kind="sans", weight=400):
     total = 0
     for ch in str(text):
         glyph = cmap.get(ord(ch))
-        total += hmtx[glyph][0] if glyph in hmtx else upm * 0.6
+        if glyph in hmtx:
+            total += hmtx[glyph][0]
+        elif ch in "\ufe0f\u200d":
+            continue
+        else:
+            total += upm * (1.25 if ord(ch) >= 0x2190 else 0.6)
     return total * size / upm
 
 

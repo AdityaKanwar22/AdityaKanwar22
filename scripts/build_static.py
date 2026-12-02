@@ -125,28 +125,37 @@ def hero():
 
 
 CHAT = [
-    ("Hi Aditya, could you give us a quick introduction?",
-     "I'm a final-year B.E. Computer Science student at Chitkara University, working at the intersection of marketing and engineering."),
-    ("What's your current role?",
-     "I'm a Growth Marketing Intern at Pazcare, building marketing automation with Claude and the Model Context Protocol (MCP)."),
-    ("What have you built on the engineering side?",
-     "Most recently Ventrio, a startup due-diligence platform on Next.js and FastAPI. Earlier work includes ShopSphere, a MERN e-commerce platform, and AlgoTracker, a Java benchmarking tool."),
-    ("How would you describe your approach to work?",
-     "I start from the data, automate repetitive work, and deliver in small increments so feedback arrives early."),
-    ("What are you focusing on next?",
-     "Building expertise in Google Ads and performance marketing. I'm open to MarTech and full-stack opportunities."),
+    ("q", "Hey Aditya 👋 mind giving me a quick intro?"),
+    ("a", "Hey! 😊 I'm a final-year B.E. CSE student at Chitkara University. I like working right where marketing meets engineering."),
+    ("q", "Nice! What are you working on these days?"),
+    ("a", "I'm a Growth Marketing Intern at Pazcare 💼 Most of my time goes into automating marketing work with Claude and MCP.", "❤️"),
+    ("q", "Love that. Anything you've built on the engineering side?"),
+    ("a", "Ventrio is the big one 🚀 a startup due-diligence platform on Next.js and FastAPI. Before that, ShopSphere (MERN e-commerce) and AlgoTracker (Java benchmarking).", "🔥"),
+    ("q", "How do you usually approach your work?"),
+    ("a", "Data first 📊 then I automate whatever repeats and ship in small steps, so feedback comes early."),
+    ("q", "And what's next for you?"),
+    ("a", "Getting sharper at Google Ads and performance marketing 📈 and I'm open to MarTech and full-stack roles!", "👏"),
+    ("q", "Sounds great, let's talk soon! 🙌", "❤️"),
 ]
 
 
-def keyframes(doc, name, start, end, cycle, move=True):
-    a = start / cycle * 100
-    b = min(a + 2.5, 99)
-    c = end / cycle * 100
-    d = min(c + 2, 100)
-    hide = "opacity:0;transform:translateY(10px)" if move else "opacity:0"
-    show = "opacity:1;transform:none" if move else "opacity:1"
-    doc.css.append(f"@keyframes {name}{{0%,{a:.2f}%{{{hide}}}{b:.2f}%,{c:.2f}%{{{show}}}{d:.2f}%,100%{{opacity:0}}}}")
-    return f'style="opacity:0;animation:{name} {cycle}s linear infinite"'
+def window_keys(name, spans, cycle, pop=False):
+    hide = "opacity:0;transform:scale(.3)" if pop else "opacity:0;transform:translateY(10px)"
+    show = "opacity:1;transform:none"
+    frames = ["0%{" + hide + "}"]
+    for start, end in spans:
+        a = start / cycle * 100
+        b = min(a + (1.4 if pop else 2.0), 99.9)
+        c = end / cycle * 100
+        d = min(c + 1.2, 100)
+        frames.append(f"{a:.2f}%{{{hide}}}")
+        if pop:
+            frames.append(f"{min(a + 0.8, 99.9):.2f}%{{opacity:1;transform:scale(1.3)}}")
+        frames.append(f"{b:.2f}%{{{show}}}")
+        frames.append(f"{c:.2f}%{{{show}}}")
+        frames.append(f"{d:.2f}%{{{hide.replace('scale(.3)', 'scale(1)')}}}")
+    frames.append("100%{" + hide + "}")
+    return f"@keyframes {name}{{{''.join(frames)}}}"
 
 
 def intro():
@@ -154,16 +163,20 @@ def intro():
     lh = size * 1.45
     head_h = 64
     q_max, a_max = 440, 520
-    layout = [(wrap(q, q_max, size), wrap(a, a_max, size, weight=600)) for q, a in CHAT]
-    body = sum(len(ql) * lh + 20 + 12 + len(al) * lh + 20 + 20 for ql, al in layout)
-    height = int(48 + head_h + 26 + body + 74)
-    doc = Doc(W, height, "Animated chat interview: a hiring manager asks Aditya about his background, his role as Growth Marketing Intern at Pazcare building automation with Claude and MCP, his projects Ventrio, ShopSphere and AlgoTracker, his approach to work, and his next focus.")
+    msgs = []
+    for item in CHAT:
+        side, text = item[0], item[1]
+        react = item[2] if len(item) > 2 else None
+        weight = 600 if side == "a" else 400
+        msgs.append((side, wrap(text, a_max if side == "a" else q_max, size, weight=weight), react, len(text)))
+    body = sum(len(lines) * lh + 20 + (26 if react else 14) for _, lines, react, _ in msgs)
+    height = int(48 + head_h + 26 + body + 70)
+    doc = Doc(W, height, "Animated chat between a hiring manager and Aditya. He introduces himself as a final-year B.E. CSE student at Chitkara University working where marketing meets engineering; a Growth Marketing Intern at Pazcare automating marketing work with Claude and MCP; builder of Ventrio, ShopSphere and AlgoTracker; who works data first and ships in small steps; now sharpening Google Ads and performance marketing and open to MarTech and full-stack roles.")
     doc.css.append(BASE_CSS)
     doc.window(10, 10, W - 20, height - 20, "messages — aditya")
-    av = ASSETS / "avatar" / "avatar.png"
     from PIL import Image
     import io
-    img = Image.open(av).convert("RGB").resize((96, 96), Image.LANCZOS)
+    img = Image.open(ASSETS / "avatar" / "avatar.png").convert("RGB").resize((96, 96), Image.LANCZOS)
     buf = io.BytesIO()
     img.save(buf, "JPEG", quality=85)
     data = base64.b64encode(buf.getvalue()).decode()
@@ -174,42 +187,79 @@ def intro():
     doc.raw(f'<circle cx="58" cy="{hy + head_h / 2}" r="21" fill="none" stroke="{GREEN_DIM}"/>')
     doc.raw(f'<circle cx="74" cy="{hy + head_h / 2 + 15}" r="5" fill="{GREEN}" stroke="{PANEL_2}" stroke-width="2"/>')
     doc.text(92, hy + 28, "Aditya Kanwar", size=15, kind="sans", weight=600, fill="#FFFFFF")
-    doc.spans(92, hy + 47, [("online", GREEN), (" · replies between builds", MUTED)], size=11.5)
-    cycle = 20.0
-    t = 0.8
+
+    t = 1.0
     y = hy + head_h + 26
-    last_end = None
-    events = []
-    for ql, al in layout:
-        events.append(("q", ql, t, y))
-        y += len(ql) * lh + 20 + 12
-        events.append(("dots", None, t + 0.6, y))
-        events.append(("a", al, t + 1.7, y))
-        y += len(al) * lh + 20 + 20
-        t += 2.7
-    hold_end = cycle - 1.2
-    for i, (kind, lines, start, by) in enumerate(events):
-        if kind == "dots":
-            st = keyframes(doc, f"k{i}", start, start + 1.0, cycle, move=False)
-            doc.raw(f'<g {st}><rect x="{W - 36 - 66}" y="{by}" width="66" height="36" rx="18" fill="#2A2010" stroke="#5C4317"/>')
-            for j in range(3):
-                doc.raw(f'<circle cx="{W - 36 - 47 + j * 14}" cy="{by + 18}" r="3.6" fill="{AMBER}" style="animation:pulse .9s ease-in-out {j * 0.15:.2f}s infinite"/>')
-            doc.raw("</g>")
-            continue
-        st = keyframes(doc, f"k{i}", start, hold_end, cycle)
-        widths = [text_width(l, size, weight=600 if kind == "a" else 400) for l in lines]
-        bw = max(widths) + 34
+    timeline = []
+    typing_spans = []
+    for side, lines, react, n in msgs:
+        type_time = min(3.2, max(1.1, 0.7 + n * (0.016 if side == "a" else 0.022)))
+        timeline.append(("dots", side, t, t + type_time, y))
+        if side == "a":
+            typing_spans.append((t, t + type_time))
+        t += type_time
+        timeline.append(("msg", side, t, lines, y, react))
         bh = len(lines) * lh + 20
-        if kind == "q":
-            bx, fill, stroke, color = 36, "#16202A", BORDER, TEXT
+        if react:
+            timeline.append(("react", side, t + 1.1, react, y, lines))
+        y += bh + (26 if react else 14)
+        t += 1.3 if side == "a" else 0.6
+    cycle = round(t + 6.0, 1)
+    end = cycle - 0.9
+
+    online_spans = []
+    cur = 0.0
+    for a, b in typing_spans:
+        online_spans.append((cur, a))
+        cur = b
+    online_spans.append((cur, cycle - 0.01))
+    doc.css.append(window_keys("st_on", [(max(a, 0.01), b) for a, b in online_spans], cycle).replace("translateY(10px)", "none"))
+    doc.css.append(window_keys("st_ty", typing_spans, cycle).replace("translateY(10px)", "none"))
+    doc.spans(92, hy + 47, [("online", GREEN), (" · replies between builds", MUTED)], size=11.5, extra=f'style="animation:st_on {cycle}s linear infinite"')
+    doc.spans(92, hy + 47, [("typing", AMBER), ("…", AMBER)], size=11.5, extra=f'style="opacity:0;animation:st_ty {cycle}s linear infinite"')
+
+    for i, ev in enumerate(timeline):
+        name = f"k{i}"
+        if ev[0] == "dots":
+            _, side, a, b, by = ev
+            doc.css.append(window_keys(name, [(a, b - 0.45)], cycle).replace("translateY(10px)", "none"))
+            if side == "a":
+                bx, fill, stroke, dot = W - 36 - 66, "#2A2010", "#5C4317", AMBER
+            else:
+                bx, fill, stroke, dot = 36, "#16202A", BORDER, MUTED
+            doc.raw(f'<g style="opacity:0;animation:{name} {cycle}s linear infinite"><rect x="{bx}" y="{by}" width="66" height="36" rx="18" fill="{fill}" stroke="{stroke}"/>')
+            for j in range(3):
+                doc.raw(f'<circle cx="{bx + 19 + j * 14}" cy="{by + 18}" r="3.6" fill="{dot}" style="animation:pulse .9s ease-in-out {j * 0.15:.2f}s infinite"/>')
+            doc.raw("</g>")
+        elif ev[0] == "msg":
+            _, side, a, lines, by, react = ev
+            doc.css.append(window_keys(name, [(a, end)], cycle))
+            weight = 600 if side == "a" else 400
+            bw = max(text_width(l, size, weight=weight) for l in lines) + 34
+            bh = len(lines) * lh + 20
+            if side == "q":
+                bx, fill, stroke, color = 36, "#16202A", BORDER, TEXT
+            else:
+                bx, fill, stroke, color = W - 36 - bw, "url(#amb)", "none", "#1B1305"
+            doc.raw(f'<g style="opacity:0;animation:{name} {cycle}s linear infinite"><rect x="{bx:.1f}" y="{by}" width="{bw:.1f}" height="{bh:.1f}" rx="16" fill="{fill}" stroke="{stroke}"/>')
+            for k, line in enumerate(lines):
+                doc.text(bx + 17, by + 10 + size + k * lh, line, size=size, kind="sans", weight=weight, fill=color)
+            doc.raw("</g>")
         else:
-            bx, fill, stroke, color = W - 36 - bw, "url(#amb)", "none", "#1B1305"
-        doc.raw(f'<g {st}><rect x="{bx}" y="{by}" width="{bw:.1f}" height="{bh:.1f}" rx="16" fill="{fill}" stroke="{stroke}"/>')
-        for k, line in enumerate(lines):
-            doc.text(bx + 17, by + 10 + size + k * lh, line, size=size, kind="sans", weight=600 if kind == "a" else 400, fill=color)
-        doc.raw("</g>")
+            _, side, a, emoji, by, lines = ev
+            doc.css.append(window_keys(name, [(a, end)], cycle, pop=True))
+            weight = 600 if side == "a" else 400
+            bw = max(text_width(l, size, weight=weight) for l in lines) + 34
+            bh = len(lines) * lh + 20
+            cx = (W - 36 - bw + 22) if side == "a" else (36 + bw - 22)
+            cy = by + bh + 4
+            doc.raw(
+                f'<g style="opacity:0;transform-origin:center;animation:{name} {cycle}s linear infinite">'
+                f'<rect x="{cx - 20}" y="{cy - 14}" width="40" height="28" rx="14" fill="#1E2A35" stroke="{BG}" stroke-width="3"/>'
+                f'<text x="{cx}" y="{cy + 6}" font-size="15" text-anchor="middle" font-family="Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif">{emoji}</text></g>'
+            )
     doc.defs.append(f'<linearGradient id="amb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC266"/><stop offset="1" stop-color="{AMBER}"/></linearGradient>')
-    iy = height - 66
+    iy = height - 62
     doc.raw(f'<path d="M11 {iy - 12}H{W - 11}" stroke="{BORDER}"/>')
     doc.raw(f'<rect x="36" y="{iy}" width="{W - 120}" height="38" rx="19" fill="{PANEL_2}" stroke="{BORDER}"/>')
     doc.text(58, iy + 24, "Message Aditya…", size=13.5, kind="sans", fill=DIM)

@@ -15,7 +15,7 @@
 
 ## `cat about.md`
 
-<img src="assets/intro.svg" width="100%" alt="Animated chat interview. Aditya is a final-year B.E. Computer Science student at Chitkara University working at the intersection of marketing and engineering. He is a Growth Marketing Intern at Pazcare, building marketing automation with Claude and the Model Context Protocol (MCP). He built Ventrio, ShopSphere and AlgoTracker, works from the data and ships in small increments, and is now building expertise in Google Ads and performance marketing." />
+<img src="assets/intro.svg" width="100%" alt="Animated chat between a hiring manager and Aditya, with typing indicators and emoji reactions. Aditya is a final-year B.E. CSE student at Chitkara University who works where marketing meets engineering. He is a Growth Marketing Intern at Pazcare, automating marketing work with Claude and MCP. He built Ventrio, ShopSphere and AlgoTracker, works data first and ships in small steps, and is now sharpening Google Ads and performance marketing; open to MarTech and full-stack roles." />
 
 ## `ls ~/stack`
 
