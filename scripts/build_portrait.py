@@ -129,8 +129,8 @@ def build_whoami(grid):
         mono.append(f'<text {attrs}>{esc("".join(ch for ch, _ in row).rstrip())}</text>')
     doc.defs.append(f'<g id="p">{"".join(shaded)}</g><g id="pm">{"".join(mono)}</g>')
 
-    cycle = 13.0
-    g0, g1 = 2.6, 5.4
+    cycle = 7.0
+    g0, g1 = 1.2, 2.4
     k0, k1 = g0 / cycle, g1 / cycle
     kt = f"0;{k0:.4f};{k1:.4f};1"
     doc.defs.append(
@@ -159,14 +159,14 @@ def build_whoami(grid):
 
     glitch = ['<g clip-path="url(#dirty)"><g>']
     glitch.append(
-        '<animate attributeName="opacity" values="1;.55;1;.85;.3;1;1;.7;1" dur="1.3s" calcMode="discrete" repeatCount="indefinite"/>'
+        '<animate attributeName="opacity" values="1;.55;1;.85;.3;1;1;.7;1" dur="0.6s" calcMode="discrete" repeatCount="indefinite"/>'
     )
     glitch.append(
-        f'<use href="#pm" fill="#FF3B6B" opacity=".6" x="-5"><animateTransform attributeName="transform" type="translate" values="{jitter(10, 14)}" dur="0.9s" calcMode="discrete" repeatCount="indefinite" additive="sum"/></use>'
-        f'<use href="#pm" fill="#29E6FF" opacity=".55" x="5"><animateTransform attributeName="transform" type="translate" values="{jitter(10, 14)}" dur="1.1s" calcMode="discrete" repeatCount="indefinite"/></use>'
+        f'<use href="#pm" fill="#FF3B6B" opacity=".6" x="-5"><animateTransform attributeName="transform" type="translate" values="{jitter(10, 14)}" dur="0.45s" calcMode="discrete" repeatCount="indefinite" additive="sum"/></use>'
+        f'<use href="#pm" fill="#29E6FF" opacity=".55" x="5"><animateTransform attributeName="transform" type="translate" values="{jitter(10, 14)}" dur="0.55s" calcMode="discrete" repeatCount="indefinite"/></use>'
     )
     for b in range(bands):
-        dur = rng.uniform(0.7, 1.6)
+        dur = rng.uniform(0.3, 0.7)
         glitch.append(
             f'<g clip-path="url(#b{b})"><use href="#p">'
             f'<animateTransform attributeName="transform" type="translate" values="{jitter(12, 42)}" dur="{dur:.2f}s" calcMode="discrete" repeatCount="indefinite"/></use></g>'
@@ -181,7 +181,7 @@ def build_whoami(grid):
         frames = ";".join(rng.choice(["0", "0", "1", ".6"]) for _ in range(8)) + ";0"
         glitch.append(
             f'<text x="{x0 + start_c * cw:.1f}" y="{y:.1f}" font-family="JBM, monospace" font-size="{font}" fill="#C8FFE2" xml:space="preserve" opacity="0">{esc(txt)}'
-            f'<animate attributeName="opacity" values="{frames}" dur="{rng.uniform(0.6, 1.4):.2f}s" calcMode="discrete" repeatCount="indefinite"/></text>'
+            f'<animate attributeName="opacity" values="{frames}" dur="{rng.uniform(0.3, 0.6):.2f}s" calcMode="discrete" repeatCount="indefinite"/></text>'
         )
     glitch.append("</g></g>")
     doc.raw("".join(glitch))
@@ -198,7 +198,7 @@ def build_whoami(grid):
     del so
 
     px = x0 + portrait_w + 34
-    base = 5.6
+    base = 2.5
     y = pad_top + 40
     doc.spans(px, y, [("aditya", GREEN, 700), ("@", MUTED), ("kanwar", GREEN, 700)], size=20, cls="i", extra=f'style="animation-delay:{base}s"')
     doc.raw(f'<path class="i" style="animation-delay:{base + 0.1}s" d="M{px} {y + 14}h{width - px - 46}" stroke="{BORDER}" stroke-dasharray="4 4"/>')
